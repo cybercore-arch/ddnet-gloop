@@ -255,13 +255,78 @@ void CRenderTools::GetRenderTeeOffsetToRenderedTee(const CAnimState *pAnim, cons
 
 void CRenderTools::RenderTee(const CAnimState *pAnim, const CTeeRenderInfo *pInfo, int Emote, vec2 Dir, vec2 Pos, float Alpha) const
 {
-	if(pInfo->m_aSixup[g_Config.m_ClDummy].PartTexture(protocol7::SKINPART_BODY).IsValid())
-		RenderTee7(pAnim, pInfo, Emote, Dir, Pos, Alpha);
-	else
-		RenderTee6(pAnim, pInfo, Emote, Dir, Pos, Alpha);
+	// Gloop: вместо колобка рисуем желе (без ног и глаз)
+	RenderJelly(pInfo, Pos, Alpha);
 
 	Graphics()->SetColor(1.f, 1.f, 1.f, 1.f);
 	Graphics()->QuadsSetRotation(0);
+}
+
+ColorRGBA CRenderTools::JellyColor(const CTeeRenderInfo *pInfo)
+{
+	if(pInfo->m_TeeRenderFlags & TEE_EFFECT_FROZEN)
+		return ColorRGBA(0.72f, 0.86f, 1.0f, 1.0f);
+	ColorRGBA Color = pInfo->m_CustomColoredSkin ? pInfo->m_ColorBody : pInfo->m_BloodColor;
+	// без второго прыжка желе темнее (раньше темнели ноги)
+	const float Shade = pInfo->m_GotAirJump ? 1.0f : 0.8f;
+	return ColorRGBA(Color.r * Shade, Color.g * Shade, Color.b * Shade, 1.0f);
+}
+
+void CRenderTools::RenderJelly(const CTeeRenderInfo *pInfo, vec2 Pos, float Alpha) const
+{
+	constexpr int NUM_POINTS = 28;
+	const float Unit = pInfo->m_Size / 64.0f;
+	const float Radius = 25.0f * Unit * std::sqrt(pInfo->m_JellyMass);
+	const float ScaleY = 1.0f - pInfo->m_JellySquash;
+	const float ScaleX = 1.0f / ScaleY; // объём сохраняется
+	// низ желе всегда там же, где низ хитбокса
+	const vec2 Center(Pos.x, Pos.y + 14.0f * Unit - Radius * ScaleY);
+
+	vec2 aOuter[NUM_POINTS];
+	vec2 aInner[NUM_POINTS];
+	for(int i = 0; i < NUM_POINTS; i++)
+	{
+		const float Angle = 2.0f * pi * i / NUM_POINTS;
+		const vec2 Dir = direction(Angle);
+		float r = Radius * (1.0f + pInfo->m_JellyWobble * std::sin(3.0f * Angle + pInfo->m_JellyPhase));
+		float Stretch = std::max(dot(Dir, pInfo->m_JellyPull), 0.0f);
+		Stretch = Stretch * Stretch * Stretch * Stretch * 9.0f * Unit;
+		const vec2 Offset = vec2(Dir.x * r * ScaleX, Dir.y * r * ScaleY) + pInfo->m_JellyPull * Stretch;
+		aOuter[i] = Center + Offset;
+		aInner[i] = Center + Offset * std::max(1.0f - 2.2f * Unit / Radius, 0.0f);
+	}
+
+	const ColorRGBA Color = JellyColor(pInfo);
+	Graphics()->TextureClear();
+	Graphics()->QuadsBegin();
+	Graphics()->SetColor(Color.r, Color.g, Color.b, Alpha);
+	for(int i = 0; i < NUM_POINTS; i++)
+	{
+		const int Next = (i + 1) % NUM_POINTS;
+		IGraphics::CFreeformItem Item(Center, aInner[i], aInner[Next], aInner[Next]);
+		Graphics()->QuadsDrawFreeform(&Item, 1);
+	}
+	// тёмная кромка
+	Graphics()->SetColor(Color.r * 0.55f, Color.g * 0.55f, Color.b * 0.55f, Alpha);
+	for(int i = 0; i < NUM_POINTS; i++)
+	{
+		const int Next = (i + 1) % NUM_POINTS;
+		IGraphics::CFreeformItem Item(aInner[i], aOuter[i], aInner[Next], aOuter[Next]);
+		Graphics()->QuadsDrawFreeform(&Item, 1);
+	}
+	// блик
+	Graphics()->SetColor(1.0f, 1.0f, 1.0f, 0.45f * Alpha);
+	const vec2 Shine = Center + vec2(-0.36f * Radius * ScaleX, -0.42f * Radius * ScaleY);
+	for(int i = 0; i < 12; i++)
+	{
+		const vec2 A = direction(2.0f * pi * i / 12);
+		const vec2 B = direction(2.0f * pi * (i + 1) / 12);
+		const vec2 PointA = Shine + vec2(A.x * Radius * 0.24f, A.y * Radius * 0.16f);
+		const vec2 PointB = Shine + vec2(B.x * Radius * 0.24f, B.y * Radius * 0.16f);
+		IGraphics::CFreeformItem Item(Shine, PointA, PointB, PointB);
+		Graphics()->QuadsDrawFreeform(&Item, 1);
+	}
+	Graphics()->QuadsEnd();
 }
 
 void CRenderTools::RenderIdleTeeAtCenter(const CTeeRenderInfo *pInfo, vec2 Center, int Emote, vec2 Dir, float Alpha) const

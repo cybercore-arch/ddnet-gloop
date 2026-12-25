@@ -82,6 +82,11 @@ public:
 		m_GotAirJump = true;
 		m_TeeRenderFlags = 0;
 		m_FeetFlipped = false;
+		m_JellySquash = 0.0f;
+		m_JellyWobble = 0.0f;
+		m_JellyPhase = 0.0f;
+		m_JellyMass = 1.0f;
+		m_JellyPull = vec2(0.0f, 0.0f);
 
 		for(auto &Sixup : m_aSixup)
 			Sixup.Reset();
@@ -132,6 +137,13 @@ public:
 	bool m_GotAirJump;
 	int m_TeeRenderFlags;
 	bool m_FeetFlipped;
+
+	// Gloop: состояние желе (только внешний вид, физику не меняет)
+	float m_JellySquash; // > 0 приплюснуто, < 0 вытянуто
+	float m_JellyWobble; // сила колыхания контура
+	float m_JellyPhase;
+	float m_JellyMass; // доля массы в теле, остальное в крюке
+	vec2 m_JellyPull; // направление к зацепу или ноль
 
 	bool Valid() const
 	{
@@ -238,6 +250,10 @@ public:
 	static void GetRenderTeeOffsetToRenderedTee(const CAnimState *pAnim, const CTeeRenderInfo *pInfo, vec2 &TeeOffsetToMid);
 	// object render methods
 	void RenderTee(const CAnimState *pAnim, const CTeeRenderInfo *pInfo, int Emote, vec2 Dir, vec2 Pos, float Alpha = 1.0f) const;
+
+	// Gloop
+	static ColorRGBA JellyColor(const CTeeRenderInfo *pInfo);
+	void RenderJelly(const CTeeRenderInfo *pInfo, vec2 Pos, float Alpha) const;
 	// renders an idle tee so that it is visually centered at Center
 	void RenderIdleTeeAtCenter(const CTeeRenderInfo *pInfo, vec2 Center, int Emote = EMOTE_NORMAL, vec2 Dir = vec2(1.0f, 0.0f), float Alpha = 1.0f) const;
 

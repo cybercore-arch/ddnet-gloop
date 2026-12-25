@@ -36,6 +36,22 @@ class CPlayers : public CComponent
 		int ClientId);
 	bool IsPlayerInfoAvailable(int ClientId) const;
 
+	// Gloop: пружины желе для каждого игрока
+	struct CJelly
+	{
+		float m_Squash = 0.0f;
+		float m_SquashSpeed = 0.0f;
+		float m_Wobble = 0.0f;
+		float m_Phase = 0.0f;
+		float m_Mass = 1.0f;
+		vec2 m_Vel = vec2(0.0f, 0.0f);
+		vec2 m_Tip = vec2(0.0f, 0.0f); // конец жгута
+		bool m_HasTip = false;
+	};
+	CJelly m_aJelly[MAX_CLIENTS];
+	void UpdateJelly(int ClientId, vec2 Vel);
+	void RenderJellyRope(vec2 From, vec2 Tip, ColorRGBA Color, float Mass, float Alpha);
+
 	int m_WeaponEmoteQuadContainerIndex;
 	int m_aWeaponSpriteMuzzleQuadContainerIndex[NUM_WEAPONS];
 

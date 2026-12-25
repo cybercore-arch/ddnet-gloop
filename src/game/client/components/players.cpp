@@ -52,6 +52,8 @@ static vec2 CalculateHandPosition(vec2 CenterPos, vec2 Dir, vec2 PostRotOffset)
 
 void CPlayers::RenderHand(const CTeeRenderInfo *pInfo, vec2 CenterPos, vec2 Dir, float AngleOffset, vec2 PostRotOffset, float Alpha)
 {
+	// Gloop: у желе нет рук
+	return;
 	const vec2 HandPos = CalculateHandPosition(CenterPos, Dir, PostRotOffset);
 	const float HandAngle = CalculateHandAngle(Dir, AngleOffset);
 	if(pInfo->m_aSixup[g_Config.m_ClDummy].PartTexture(protocol7::SKINPART_HANDS).IsValid())
@@ -474,6 +476,75 @@ void CPlayers::RenderHookCollLine(
 	}
 }
 
+// Gloop: вызывается раз за кадр для каждого видимого игрока
+void CPlayers::UpdateJelly(int ClientId, vec2 Vel)
+{
+	CJelly &Jelly = m_aJelly[ClientId];
+	const float Time = std::min(Client()->RenderFrameTime(), 0.05f);
+	const vec2 Change = Vel - Jelly.m_Vel;
+	Jelly.m_Vel = Vel;
+
+	// резкая смена скорости: удар о стену, приземление, прыжок, молот
+	if(length(Change) > 4.0f)
+	{
+		const float Kick = std::min(length(Change), 25.0f);
+		const bool Vertical = absolute(Change.y) > absolute(Change.x);
+		Jelly.m_SquashSpeed += (Vertical && Change.y < 0.0f ? 1.0f : -1.0f) * Kick * 0.22f;
+		Jelly.m_Wobble = std::min(Jelly.m_Wobble + Kick * 0.012f, 0.16f);
+	}
+
+	// мелкими шагами, чтобы пружина не разлеталась при низком FPS
+	for(float Left = Time; Left > 0.0f; Left -= 0.005f)
+	{
+		const float Step = std::min(Left, 0.005f);
+		Jelly.m_SquashSpeed += (-220.0f * Jelly.m_Squash - 11.0f * Jelly.m_SquashSpeed) * Step;
+		Jelly.m_Squash = std::clamp(Jelly.m_Squash + Jelly.m_SquashSpeed * Step, -0.35f, 0.35f);
+	}
+	Jelly.m_Wobble *= std::exp(-4.0f * Time);
+	Jelly.m_Phase = std::fmod(Jelly.m_Phase + 18.0f * Time, 2.0f * pi);
+}
+
+// Gloop: жгут из желе с комком на конце
+void CPlayers::RenderJellyRope(vec2 From, vec2 Tip, ColorRGBA Color, float Mass, float Alpha)
+{
+	constexpr int SEGMENTS = 16;
+	const float Length = distance(From, Tip);
+	if(Length < 1.0f)
+		return;
+	const vec2 Side = vec2(From.y - Tip.y, Tip.x - From.x) / Length;
+	const float Width = std::clamp(18.0f - Length * 0.022f, 9.0f, 17.0f);
+	const float Sag = std::min(Length * 0.04f, 14.0f);
+
+	Graphics()->TextureClear();
+	Graphics()->QuadsBegin();
+	Graphics()->SetColor(Color.r * 0.85f, Color.g * 0.85f, Color.b * 0.85f, Alpha);
+	vec2 PrevLeft, PrevRight;
+	for(int i = 0; i <= SEGMENTS; i++)
+	{
+		const float t = i / (float)SEGMENTS;
+		const float Bend = std::sin(t * pi);
+		const vec2 Point = mix(From, Tip, t) + vec2(0.0f, Sag * Bend);
+		// в середине жгут тоньше, у концов толще
+		const vec2 Half = Side * Width * (1.0f - 0.35f * Bend) * 0.5f;
+		if(i > 0)
+		{
+			IGraphics::CFreeformItem Item(PrevLeft, PrevRight, Point + Half, Point - Half);
+			Graphics()->QuadsDrawFreeform(&Item, 1);
+		}
+		PrevLeft = Point + Half;
+		PrevRight = Point - Half;
+	}
+	const float Blob = std::max(25.0f * std::sqrt(std::max(1.0f - Mass, 0.0f)) * 0.65f, 8.0f);
+	for(int i = 0; i < 12; i++)
+	{
+		const vec2 A = Tip + direction(2.0f * pi * i / 12) * Blob;
+		const vec2 B = Tip + direction(2.0f * pi * (i + 1) / 12) * Blob;
+		IGraphics::CFreeformItem Item(Tip, A, B, B);
+		Graphics()->QuadsDrawFreeform(&Item, 1);
+	}
+	Graphics()->QuadsEnd();
+}
+
 void CPlayers::RenderHook(
 	const CScreenRect &ScreenRect,
 	const CNetObj_Character *pPrevChar,
@@ -483,7 +554,28 @@ void CPlayers::RenderHook(
 	float Intra)
 {
 	if(pPlayerChar->m_HookState <= 0)
+	{
+		if(!in_range(ClientId, MAX_CLIENTS - 1) || !m_aJelly[ClientId].m_HasTip)
+			return;
+		CJelly &Jelly = m_aJelly[ClientId];
+		const vec2 Body = GameClient()->m_aClients[ClientId].m_RenderPos;
+		const float Left = distance(Body, Jelly.m_Tip);
+		const float Step = 3500.0f * std::min(Client()->RenderFrameTime(), 0.05f);
+		if(Left <= Step + 10.0f || Left > 800.0f)
+		{
+			// комок вернулся: шлепок
+			Jelly.m_HasTip = false;
+			Jelly.m_Mass = 1.0f;
+			Jelly.m_SquashSpeed += 2.0f;
+			Jelly.m_Wobble = std::min(Jelly.m_Wobble + 0.08f, 0.16f);
+			return;
+		}
+		Jelly.m_Tip += normalize(Body - Jelly.m_Tip) * Step;
+		Jelly.m_Mass = 1.0f - 0.45f * std::clamp(distance(Body, Jelly.m_Tip) / 380.0f, 0.0f, 1.0f);
+		const float BackAlpha = GameClient()->IsOtherTeam(ClientId) ? g_Config.m_ClShowOthersAlpha / 100.0f : 1.0f;
+		RenderJellyRope(Body, Jelly.m_Tip, CRenderTools::JellyColor(pRenderInfo), Jelly.m_Mass, BackAlpha);
 		return;
+	}
 
 	CNetObj_Character Prev;
 	CNetObj_Character Player;
@@ -531,35 +623,14 @@ void CPlayers::RenderHook(
 		(Pos.y > ScreenRect.m_BottomRight.y && HookPos.y > ScreenRect.m_BottomRight.y))
 		return;
 
-	float d = distance(Pos, HookPos);
-	vec2 Dir = normalize(Pos - HookPos);
-
-	Graphics()->TextureSet(GameClient()->m_GameSkin.m_SpriteHookHead);
-	Graphics()->QuadsSetRotation(angle(Dir) + pi);
-	// render head
-	int QuadOffset = NUM_WEAPONS * 2 + 2;
-	Graphics()->SetColor(1.0f, 1.0f, 1.0f, Alpha);
-	Graphics()->RenderQuadContainerAsSprite(m_WeaponEmoteQuadContainerIndex, QuadOffset, HookPos.x, HookPos.y);
-
-	// render chain
-	++QuadOffset;
-	static IGraphics::SRenderSpriteInfo s_aHookChainRenderInfo[1024];
-	int HookChainCount = 0;
-	for(float f = 24; f < d && HookChainCount < 1024; f += 24, ++HookChainCount)
+	const float Mass = 1.0f - 0.45f * std::clamp(distance(Pos, HookPos) / 380.0f, 0.0f, 1.0f);
+	if(in_range(ClientId, MAX_CLIENTS - 1))
 	{
-		vec2 p = HookPos + Dir * f;
-		s_aHookChainRenderInfo[HookChainCount].m_Pos[0] = p.x;
-		s_aHookChainRenderInfo[HookChainCount].m_Pos[1] = p.y;
-		s_aHookChainRenderInfo[HookChainCount].m_Scale = 1;
-		s_aHookChainRenderInfo[HookChainCount].m_Rotation = angle(Dir) + pi;
+		m_aJelly[ClientId].m_Tip = HookPos;
+		m_aJelly[ClientId].m_HasTip = true;
+		m_aJelly[ClientId].m_Mass = Mass;
 	}
-	Graphics()->TextureSet(GameClient()->m_GameSkin.m_SpriteHookChain);
-	Graphics()->RenderQuadContainerAsSpriteMultiple(m_WeaponEmoteQuadContainerIndex, QuadOffset, HookChainCount, s_aHookChainRenderInfo);
-
-	Graphics()->QuadsSetRotation(0);
-	Graphics()->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
-
-	RenderHand(&RenderInfo, Position, normalize(HookPos - Pos), -pi / 2, vec2(20, 0), Alpha);
+	RenderJellyRope(Pos, HookPos, CRenderTools::JellyColor(&RenderInfo), Mass, Alpha);
 }
 
 void CPlayers::RenderPlayer(
@@ -848,6 +919,20 @@ void CPlayers::RenderPlayer(
 			case WEAPON_GRENADE: RenderHand(&RenderInfo, WeaponPosition, Direction, -pi / 2.0f, vec2(-4.0f, 7.0f), Alpha); break;
 			}
 		}
+	}
+
+	// Gloop: состояние желе этого игрока
+	if(in_range(ClientId, MAX_CLIENTS - 1))
+	{
+		if(!Paused)
+			UpdateJelly(ClientId, Vel);
+		const CJelly &Jelly = m_aJelly[ClientId];
+		RenderInfo.m_JellySquash = Jelly.m_Squash;
+		RenderInfo.m_JellyWobble = Jelly.m_Wobble;
+		RenderInfo.m_JellyPhase = Jelly.m_Phase;
+		RenderInfo.m_JellyMass = Jelly.m_HasTip ? Jelly.m_Mass : 1.0f;
+		if(Player.m_HookState > 0 && Jelly.m_HasTip && distance(Jelly.m_Tip, Position) > 1.0f)
+			RenderInfo.m_JellyPull = normalize(Jelly.m_Tip - Position);
 	}
 
 	// render the "shadow" tee
