@@ -118,12 +118,17 @@ void CItems::RenderProjectile(const CProjectileData *pCurrent, int ItemId, const
 			Graphics()->QuadsSetRotation(0);
 	}
 
-	if(GameClient()->m_GameSkin.m_aSpriteWeaponProjectiles[CurWeapon].IsValid())
-	{
-		Graphics()->TextureSet(GameClient()->m_GameSkin.m_aSpriteWeaponProjectiles[CurWeapon]);
-		Graphics()->SetColor(1.f, 1.f, 1.f, Alpha);
-		Graphics()->RenderQuadContainerAsSprite(m_ItemsQuadContainerIndex, m_aProjectileOffset[CurWeapon], Pos.x, Pos.y);
-	}
+	// Gloop: снаряд это капля желе цвета стрелка
+	ColorRGBA Color(0.3f, 0.85f, 0.35f, 1.0f);
+	if(in_range(pCurrent->m_Owner, MAX_CLIENTS - 1))
+		Color = CRenderTools::JellyColor(&GameClient()->m_aClients[pCurrent->m_Owner].m_RenderInfo);
+	const float Radius = CurWeapon == WEAPON_GRENADE ? 13.0f : 7.0f;
+	const vec2 Back = length(Vel) > 0.00001f ? normalize(Vel) * -Radius : vec2(0.0f, 0.0f);
+	RenderTools()->RenderJellyDisc(Pos + Back, Radius * 0.6f, ColorRGBA(Color.r * 0.8f, Color.g * 0.8f, Color.b * 0.8f, Alpha));
+	RenderTools()->RenderJellyDisc(Pos, Radius + 1.8f, ColorRGBA(Color.r * 0.55f, Color.g * 0.55f, Color.b * 0.55f, Alpha));
+	RenderTools()->RenderJellyDisc(Pos, Radius, ColorRGBA(Color.r, Color.g, Color.b, Alpha));
+	Graphics()->SetColor(1.f, 1.f, 1.f, 1.f);
+	Graphics()->QuadsSetRotation(0);
 }
 
 void CItems::RenderPickup(const CNetObj_Pickup *pPrev, const CNetObj_Pickup *pCurrent, bool IsPredicted, int Flags)
@@ -212,7 +217,18 @@ void CItems::RenderPickup(const CNetObj_Pickup *pPrev, const CNetObj_Pickup *pCu
 	Pos += direction(s_Time * 2.0f + Offset) * 2.5f;
 	s_LastLocalTime = LocalTime();
 
-	Graphics()->RenderQuadContainerAsSprite(m_ItemsQuadContainerIndex, QuadOffset, Pos.x, Pos.y, Scale.x, Scale.y);
+	if(pCurrent->m_Type == POWERUP_WEAPON || pCurrent->m_Type == POWERUP_NINJA)
+	{
+		// Gloop: лежащее оружие тоже желейный отросток
+		const int Weapon = pCurrent->m_Type == POWERUP_NINJA ? WEAPON_NINJA : CurWeapon;
+		const ColorRGBA aColors[] = {{0.85f, 0.75f, 0.55f}, {0.8f, 0.8f, 0.85f}, {0.95f, 0.6f, 0.3f}, {0.95f, 0.4f, 0.4f}, {0.45f, 0.65f, 0.95f}, {0.7f, 0.5f, 0.9f}};
+		const float Angle = -pi / 5.0f + std::sin(s_Time * 3.0f + Offset) * 0.12f;
+		const float Half = Weapon == WEAPON_NINJA ? 33.0f : 20.0f;
+		RenderTools()->RenderJellyWeapon(Weapon, Pos - direction(Angle) * Half, Angle, std::sin(s_Time * 4.0f + Offset) * 0.35f, 1.0f, aColors[std::clamp(Weapon, 0, 5)], 1.0f);
+		Graphics()->SetColor(1.f, 1.f, 1.f, 1.f);
+	}
+	else
+		Graphics()->RenderQuadContainerAsSprite(m_ItemsQuadContainerIndex, QuadOffset, Pos.x, Pos.y, Scale.x, Scale.y);
 	Graphics()->QuadsSetRotation(0);
 }
 

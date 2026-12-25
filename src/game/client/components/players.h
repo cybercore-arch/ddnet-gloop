@@ -47,9 +47,12 @@ class CPlayers : public CComponent
 		vec2 m_Vel = vec2(0.0f, 0.0f);
 		vec2 m_Tip = vec2(0.0f, 0.0f); // конец жгута
 		bool m_HasTip = false;
+		float m_ArmAngle = 0.0f; // куда сейчас смотрит отросток-оружие
+		float m_ArmSpeed = 0.0f;
 	};
 	CJelly m_aJelly[MAX_CLIENTS];
 	void UpdateJelly(int ClientId, vec2 Vel);
+	float UpdateArm(int ClientId, float Target, bool Paused);
 	void RenderJellyRope(vec2 From, vec2 Tip, ColorRGBA Color, float Mass, float Alpha);
 
 	int m_WeaponEmoteQuadContainerIndex;

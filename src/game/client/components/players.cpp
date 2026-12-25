@@ -504,6 +504,25 @@ void CPlayers::UpdateJelly(int ClientId, vec2 Vel)
 	Jelly.m_Phase = std::fmod(Jelly.m_Phase + 18.0f * Time, 2.0f * pi);
 }
 
+// Gloop: отросток догоняет мышку пружиной. Возвращает изгиб кончика.
+float CPlayers::UpdateArm(int ClientId, float Target, bool Paused)
+{
+	if(!in_range(ClientId, MAX_CLIENTS - 1))
+		return 0.0f;
+	CJelly &Jelly = m_aJelly[ClientId];
+	auto Wrap = [](float Angle) { return std::remainder(Angle, 2.0f * pi); };
+	if(!Paused)
+	{
+		for(float Left = std::min(Client()->RenderFrameTime(), 0.05f); Left > 0.0f; Left -= 0.005f)
+		{
+			const float Step = std::min(Left, 0.005f);
+			Jelly.m_ArmSpeed += (Wrap(Target - Jelly.m_ArmAngle) * 260.0f - Jelly.m_ArmSpeed * 13.0f) * Step;
+			Jelly.m_ArmAngle = Wrap(Jelly.m_ArmAngle + Jelly.m_ArmSpeed * Step);
+		}
+	}
+	return std::clamp(Wrap(Jelly.m_ArmAngle - Target), -1.3f, 1.3f);
+}
+
 // Gloop: жгут из желе с комком на конце
 void CPlayers::RenderJellyRope(vec2 From, vec2 Tip, ColorRGBA Color, float Mass, float Alpha)
 {
@@ -680,12 +699,10 @@ void CPlayers::RenderPlayer(
 		s_LastPredIntraTick = Client()->PredIntraGameTick(g_Config.m_ClDummy);
 	}
 
-	bool PredictLocalWeapons = false;
 	float AttackTime = (Client()->PrevGameTick(g_Config.m_ClDummy) - Player.m_AttackTick) / (float)Client()->GameTickSpeed() + Client()->GameTickTime(g_Config.m_ClDummy);
 	float LastAttackTime = (Client()->PrevGameTick(g_Config.m_ClDummy) - Player.m_AttackTick) / (float)Client()->GameTickSpeed() + s_LastGameTickTime;
 	if(ClientId >= 0 && GameClient()->m_aClients[ClientId].m_IsPredictedLocal && GameClient()->AntiPingGunfire())
 	{
-		PredictLocalWeapons = true;
 		AttackTime = (Client()->PredIntraGameTick(g_Config.m_ClDummy) + (Client()->PredGameTick(g_Config.m_ClDummy) - 1 - Player.m_AttackTick)) / (float)Client()->GameTickSpeed();
 		LastAttackTime = (s_LastPredIntraTick + (Client()->PredGameTick(g_Config.m_ClDummy) - 1 - Player.m_AttackTick)) / (float)Client()->GameTickSpeed();
 	}
@@ -755,170 +772,38 @@ void CPlayers::RenderPlayer(
 	if(!InAir && WantOtherDir && length(Vel * 50) > 500.0f)
 		GameClient()->m_Effects.SkidTrail(Position, Vel, Player.m_Direction, Alpha, Volume);
 
-	// draw gun
-	if(Player.m_Weapon >= 0)
+	// Gloop: вместо оружия желейный отросток
+	if(Player.m_Weapon >= 0 && !(RenderInfo.m_TeeRenderFlags & TEE_NO_WEAPON))
 	{
-		if(!(RenderInfo.m_TeeRenderFlags & TEE_NO_WEAPON))
+		const int CurrentWeapon = std::clamp(Player.m_Weapon, 0, NUM_WEAPONS - 1);
+		const float Side = Direction.x < 0.0f ? -1.0f : 1.0f;
+		float Aim = Angle;
+		float Stretch = 1.0f;
+		if(CurrentWeapon == WEAPON_HAMMER || CurrentWeapon == WEAPON_NINJA)
 		{
-			Graphics()->SetColor(1.0f, 1.0f, 1.0f, Alpha);
-
-			// normal weapons
-			int CurrentWeapon = std::clamp(Player.m_Weapon, 0, NUM_WEAPONS - 1);
-			Graphics()->TextureSet(GameClient()->m_GameSkin.m_aSpriteWeapons[CurrentWeapon]);
-			int QuadOffset = CurrentWeapon * 2 + (Direction.x < 0.0f ? 1 : 0);
-
-			float Recoil = 0.0f;
-			vec2 WeaponPosition;
-			bool IsSit = Inactive && !InAir && Stationary;
-
-			if(Player.m_Weapon == WEAPON_HAMMER)
-			{
-				// static position for hammer
-				WeaponPosition = Position + vec2(State.GetAttach()->m_X, State.GetAttach()->m_Y);
-				WeaponPosition.y += g_pData->m_Weapons.m_aId[CurrentWeapon].m_Offsety;
-				if(Direction.x < 0.0f)
-					WeaponPosition.x -= g_pData->m_Weapons.m_aId[CurrentWeapon].m_Offsetx;
-				if(IsSit)
-					WeaponPosition.y += 3.0f;
-
-				// if active and attack is under way, bash stuffs
-				if(!Inactive || LastAttackTime * HammerAnimationTimeScale < 1.0f)
-				{
-					if(Direction.x < 0)
-						Graphics()->QuadsSetRotation(-pi / 2.0f - State.GetAttach()->m_Angle * pi * 2.0f);
-					else
-						Graphics()->QuadsSetRotation(-pi / 2.0f + State.GetAttach()->m_Angle * pi * 2.0f);
-				}
-				else
-				{
-					Graphics()->QuadsSetRotation(Direction.x < 0.0f ? 100.0f : 500.0f);
-				}
-
-				Graphics()->RenderQuadContainerAsSprite(m_WeaponEmoteQuadContainerIndex, QuadOffset, WeaponPosition.x, WeaponPosition.y);
-			}
-			else if(Player.m_Weapon == WEAPON_NINJA)
-			{
-				WeaponPosition = Position;
-				WeaponPosition.y += g_pData->m_Weapons.m_aId[CurrentWeapon].m_Offsety;
-				if(IsSit)
-					WeaponPosition.y += 3.0f;
-
-				if(Direction.x < 0.0f)
-				{
-					Graphics()->QuadsSetRotation(-pi / 2 - State.GetAttach()->m_Angle * pi * 2.0f);
-					WeaponPosition.x -= g_pData->m_Weapons.m_aId[CurrentWeapon].m_Offsetx;
-					GameClient()->m_Effects.PowerupShine(WeaponPosition + vec2(32.0f, 0.0f), vec2(32.0f, 12.0f), Alpha);
-				}
-				else
-				{
-					Graphics()->QuadsSetRotation(-pi / 2 + State.GetAttach()->m_Angle * pi * 2.0f);
-					GameClient()->m_Effects.PowerupShine(WeaponPosition - vec2(32.0f, 0.0f), vec2(32.0f, 12.0f), Alpha);
-				}
-				Graphics()->RenderQuadContainerAsSprite(m_WeaponEmoteQuadContainerIndex, QuadOffset, WeaponPosition.x, WeaponPosition.y);
-
-				// HADOKEN
-				if(AttackTime <= 1.0f / 6.0f && g_pData->m_Weapons.m_aId[CurrentWeapon].m_NumSpriteMuzzles)
-				{
-					int IteX = rand() % g_pData->m_Weapons.m_aId[CurrentWeapon].m_NumSpriteMuzzles;
-					static int s_LastIteX = IteX;
-					if(Paused)
-					{
-						IteX = s_LastIteX;
-					}
-					else
-					{
-						s_LastIteX = IteX;
-					}
-					if(g_pData->m_Weapons.m_aId[CurrentWeapon].m_aSpriteMuzzles[IteX])
-					{
-						vec2 HadokenDirection;
-						if(PredictLocalWeapons || ClientId < 0)
-							HadokenDirection = vec2(pPlayerChar->m_X, pPlayerChar->m_Y) - vec2(pPrevChar->m_X, pPrevChar->m_Y);
-						else
-							HadokenDirection = vec2(GameClient()->m_Snap.m_aCharacters[ClientId].m_Cur.m_X, GameClient()->m_Snap.m_aCharacters[ClientId].m_Cur.m_Y) - vec2(GameClient()->m_Snap.m_aCharacters[ClientId].m_Prev.m_X, GameClient()->m_Snap.m_aCharacters[ClientId].m_Prev.m_Y);
-						float HadokenAngle = 0.0f;
-						if(absolute(HadokenDirection.x) > 0.0001f || absolute(HadokenDirection.y) > 0.0001f)
-						{
-							HadokenDirection = normalize(HadokenDirection);
-							HadokenAngle = angle(HadokenDirection);
-						}
-						else
-						{
-							HadokenDirection = vec2(1.0f, 0.0f);
-						}
-						Graphics()->QuadsSetRotation(HadokenAngle);
-						QuadOffset = IteX * 2;
-						WeaponPosition = Position;
-						float OffsetX = g_pData->m_Weapons.m_aId[CurrentWeapon].m_Muzzleoffsetx;
-						WeaponPosition -= HadokenDirection * OffsetX;
-						Graphics()->TextureSet(GameClient()->m_GameSkin.m_aaSpriteWeaponsMuzzles[CurrentWeapon][IteX]);
-						Graphics()->RenderQuadContainerAsSprite(m_aWeaponSpriteMuzzleQuadContainerIndex[CurrentWeapon], QuadOffset, WeaponPosition.x, WeaponPosition.y);
-					}
-				}
-			}
-			else
-			{
-				// TODO: should be an animation
-				Recoil = 0.0f;
-				float a = AttackTicksPassed / 5.0f;
-				if(a < 1.0f)
-					Recoil = std::sin(a * pi);
-				WeaponPosition = Position + Direction * g_pData->m_Weapons.m_aId[CurrentWeapon].m_Offsetx - Direction * Recoil * 10.0f;
-				WeaponPosition.y += g_pData->m_Weapons.m_aId[CurrentWeapon].m_Offsety;
-				if(IsSit)
-					WeaponPosition.y += 3.0f;
-				if(Player.m_Weapon == WEAPON_GUN && g_Config.m_ClOldGunPosition)
-					WeaponPosition.y -= 8.0f;
-				Graphics()->QuadsSetRotation(State.GetAttach()->m_Angle * pi * 2.0f + Angle);
-				Graphics()->RenderQuadContainerAsSprite(m_WeaponEmoteQuadContainerIndex, QuadOffset, WeaponPosition.x, WeaponPosition.y);
-			}
-
-			if(Player.m_Weapon == WEAPON_GUN || Player.m_Weapon == WEAPON_SHOTGUN)
-			{
-				// check if we're firing stuff
-				if(g_pData->m_Weapons.m_aId[CurrentWeapon].m_NumSpriteMuzzles) // prev.attackticks)
-				{
-					float AlphaMuzzle = 0.0f;
-					if(AttackTicksPassed < g_pData->m_Weapons.m_aId[CurrentWeapon].m_Muzzleduration + 3.0f)
-					{
-						float t = AttackTicksPassed / g_pData->m_Weapons.m_aId[CurrentWeapon].m_Muzzleduration;
-						AlphaMuzzle = mix(2.0f, 0.0f, std::clamp(t, 0.0f, 1.0f));
-					}
-
-					int IteX = rand() % g_pData->m_Weapons.m_aId[CurrentWeapon].m_NumSpriteMuzzles;
-					static int s_LastIteX = IteX;
-					if(Paused)
-					{
-						IteX = s_LastIteX;
-					}
-					else
-					{
-						s_LastIteX = IteX;
-					}
-					if(AlphaMuzzle > 0.0f && g_pData->m_Weapons.m_aId[CurrentWeapon].m_aSpriteMuzzles[IteX])
-					{
-						float OffsetY = -g_pData->m_Weapons.m_aId[CurrentWeapon].m_Muzzleoffsety;
-						QuadOffset = IteX * 2 + (Direction.x < 0.0f ? 1 : 0);
-						if(Direction.x < 0.0f)
-							OffsetY = -OffsetY;
-
-						vec2 DirectionY(-Direction.y, Direction.x);
-						vec2 MuzzlePos = WeaponPosition + Direction * g_pData->m_Weapons.m_aId[CurrentWeapon].m_Muzzleoffsetx + DirectionY * OffsetY;
-						Graphics()->TextureSet(GameClient()->m_GameSkin.m_aaSpriteWeaponsMuzzles[CurrentWeapon][IteX]);
-						Graphics()->RenderQuadContainerAsSprite(m_aWeaponSpriteMuzzleQuadContainerIndex[CurrentWeapon], QuadOffset, MuzzlePos.x, MuzzlePos.y);
-					}
-				}
-			}
-			Graphics()->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
-			Graphics()->QuadsSetRotation(0.0f);
-
-			switch(Player.m_Weapon)
-			{
-			case WEAPON_GUN: RenderHand(&RenderInfo, WeaponPosition, Direction, -3.0f * pi / 4.0f, vec2(-15.0f, 4.0f), Alpha); break;
-			case WEAPON_SHOTGUN: RenderHand(&RenderInfo, WeaponPosition, Direction, -pi / 2.0f, vec2(-5.0f, 4.0f), Alpha); break;
-			case WEAPON_GRENADE: RenderHand(&RenderInfo, WeaponPosition, Direction, -pi / 2.0f, vec2(-4.0f, 7.0f), Alpha); break;
-			}
+			// в покое замахнут, при ударе проносится вперёд
+			const float Swing = std::clamp(LastAttackTime * 4.0f, 0.0f, 1.0f);
+			Aim += Side * (Swing < 1.0f ? -1.5f + 2.7f * Swing : -0.55f);
 		}
+		else if(AttackTicksPassed >= 0.0f && AttackTicksPassed < 8.0f)
+		{
+			// отдача: отросток сжимается
+			Stretch = 1.0f - 0.35f * std::sin(AttackTicksPassed / 8.0f * pi);
+		}
+
+		const float Bend = UpdateArm(ClientId, Aim, Paused);
+		const vec2 Root = Position + vec2(0.0f, -9.0f) + direction(Aim) * 14.0f;
+		const ColorRGBA Color = CRenderTools::JellyColor(&RenderInfo);
+		RenderTools()->RenderJellyWeapon(CurrentWeapon, Root, Aim, Bend, Stretch, Color, Alpha);
+
+		// брызги при выстреле
+		if((CurrentWeapon == WEAPON_GUN || CurrentWeapon == WEAPON_SHOTGUN) && AttackTicksPassed >= 0.0f && AttackTicksPassed < 5.0f)
+		{
+			const float Fly = AttackTicksPassed / 5.0f;
+			for(int i = -1; i <= 1; i++)
+				RenderTools()->RenderJellyDisc(Root + direction(Aim + i * 0.45f) * (34.0f + Fly * 18.0f), 4.0f * (1.0f - Fly), ColorRGBA(Color.r, Color.g, Color.b, Alpha));
+		}
+		Graphics()->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
 	}
 
 	// Gloop: состояние желе этого игрока
@@ -1038,16 +923,14 @@ void CPlayers::OnRender()
 	if(Client()->State() != IClient::STATE_ONLINE && Client()->State() != IClient::STATE_DEMOPLAYBACK)
 		return;
 
-	// update render info for ninja
+	// Gloop: скин ниндзя не подменяем, желе сохраняет свой цвет
 	CTeeRenderInfo aRenderInfo[MAX_CLIENTS];
-	const bool IsTeamPlay = GameClient()->IsTeamPlay();
 	for(int i = 0; i < MAX_CLIENTS; ++i)
 	{
 		aRenderInfo[i] = GameClient()->m_aClients[i].m_RenderInfo;
 		aRenderInfo[i].m_TeeRenderFlags = 0;
 
 		// predict freeze skin only for local players
-		bool Frozen = false;
 		if(i == GameClient()->m_aLocalIds[0] || i == GameClient()->m_aLocalIds[1])
 		{
 			if(GameClient()->m_aClients[i].m_Predicted.m_FreezeEnd != 0)
@@ -1056,8 +939,6 @@ void CPlayers::OnRender()
 				aRenderInfo[i].m_TeeRenderFlags |= TEE_EFFECT_FROZEN;
 			if(GameClient()->m_aClients[i].m_Predicted.m_Invincible)
 				aRenderInfo[i].m_TeeRenderFlags |= TEE_EFFECT_SPARKLE;
-
-			Frozen = GameClient()->m_aClients[i].m_Predicted.m_FreezeEnd != 0;
 		}
 		else
 		{
@@ -1067,21 +948,6 @@ void CPlayers::OnRender()
 				aRenderInfo[i].m_TeeRenderFlags |= TEE_EFFECT_FROZEN;
 			if(GameClient()->m_aClients[i].m_Invincible)
 				aRenderInfo[i].m_TeeRenderFlags |= TEE_EFFECT_SPARKLE;
-
-			Frozen = GameClient()->m_Snap.m_aCharacters[i].m_HasExtendedData && GameClient()->m_Snap.m_aCharacters[i].m_ExtendedData.m_FreezeEnd != 0;
-		}
-
-		if((GameClient()->m_aClients[i].m_RenderCur.m_Weapon == WEAPON_NINJA || (Frozen && !GameClient()->m_GameInfo.m_NoSkinChangeForFrozen)) && g_Config.m_ClShowNinja)
-		{
-			// change the skin for the player to the ninja
-			aRenderInfo[i].m_aSixup[g_Config.m_ClDummy].Reset();
-			aRenderInfo[i].ApplySkin(NinjaTeeRenderInfo()->TeeRenderInfo());
-			aRenderInfo[i].m_CustomColoredSkin = IsTeamPlay;
-			if(!IsTeamPlay)
-			{
-				aRenderInfo[i].m_ColorBody = ColorRGBA(1, 1, 1);
-				aRenderInfo[i].m_ColorFeet = ColorRGBA(1, 1, 1);
-			}
 		}
 	}
 

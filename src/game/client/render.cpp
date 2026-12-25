@@ -272,6 +272,114 @@ ColorRGBA CRenderTools::JellyColor(const CTeeRenderInfo *pInfo)
 	return ColorRGBA(Color.r * Shade, Color.g * Shade, Color.b * Shade, 1.0f);
 }
 
+void CRenderTools::RenderJellyDisc(vec2 Center, float Radius, ColorRGBA Color) const
+{
+	Graphics()->TextureClear();
+	Graphics()->QuadsBegin();
+	Graphics()->SetColor(Color.r, Color.g, Color.b, Color.a);
+	for(int i = 0; i < 16; i++)
+	{
+		const vec2 A = Center + direction(2.0f * pi * i / 16) * Radius;
+		const vec2 B = Center + direction(2.0f * pi * (i + 1) / 16) * Radius;
+		IGraphics::CFreeformItem Item(Center, A, B, B);
+		Graphics()->QuadsDrawFreeform(&Item, 1);
+	}
+	Graphics()->QuadsEnd();
+}
+
+void CRenderTools::RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float Bend, float Stretch, ColorRGBA Color, float Alpha) const
+{
+	// длина и толщина у основания, в середине и на конце
+	float Length, Root, Middle, End;
+	switch(Weapon)
+	{
+	case WEAPON_HAMMER: Length = 44.0f, Root = 8.0f, Middle = 5.0f, End = 5.0f; break;
+	case WEAPON_GUN: Length = 38.0f, Root = 9.0f, Middle = 6.0f, End = 7.0f; break;
+	case WEAPON_SHOTGUN: Length = 44.0f, Root = 11.0f, Middle = 9.0f, End = 11.0f; break;
+	case WEAPON_GRENADE: Length = 42.0f, Root = 10.0f, Middle = 7.0f, End = 8.0f; break;
+	case WEAPON_LASER: Length = 56.0f, Root = 7.0f, Middle = 4.0f, End = 3.0f; break;
+	default: Length = 76.0f, Root = 8.0f, Middle = 9.0f, End = 0.5f; break; // ниндзя-клинок
+	}
+
+	constexpr int SEGMENTS = 10;
+	vec2 aPoints[SEGMENTS + 1];
+	float aHalf[SEGMENTS + 1];
+	aPoints[0] = Base;
+	for(int i = 0; i <= SEGMENTS; i++)
+	{
+		const float t = i / (float)SEGMENTS;
+		aHalf[i] = t < 0.5f ? mix(Root, Middle, t * 2.0f) : mix(Middle, End, t * 2.0f - 1.0f);
+		if(i > 0)
+			aPoints[i] = aPoints[i - 1] + direction(Angle + Bend * t * t) * (Length * Stretch / SEGMENTS);
+	}
+	const vec2 Tip = aPoints[SEGMENTS];
+	const vec2 Forward = direction(Angle + Bend);
+	const vec2 Side(-Forward.y, Forward.x);
+
+	const ColorRGBA Edge(Color.r * 0.55f, Color.g * 0.55f, Color.b * 0.55f, Alpha);
+	const ColorRGBA Fill(Color.r * 0.92f, Color.g * 0.92f, Color.b * 0.92f, Alpha);
+	const ColorRGBA Hole(Color.r * 0.28f, Color.g * 0.28f, Color.b * 0.28f, Alpha);
+
+	// два прохода: сначала тёмная кромка пошире, потом заливка
+	for(int Pass = 0; Pass < 2; Pass++)
+	{
+		const float Grow = Pass == 0 ? 2.2f : 0.0f;
+		const ColorRGBA Paint = Pass == 0 ? Edge : Fill;
+		Graphics()->TextureClear();
+		Graphics()->QuadsBegin();
+		Graphics()->SetColor(Paint.r, Paint.g, Paint.b, Paint.a);
+		for(int i = 0; i < SEGMENTS; i++)
+		{
+			const vec2 Dir = normalize(aPoints[i + 1] - aPoints[i]);
+			const vec2 Normal(-Dir.y, Dir.x);
+			IGraphics::CFreeformItem Item(
+				aPoints[i] + Normal * (aHalf[i] + Grow), aPoints[i] - Normal * (aHalf[i] + Grow),
+				aPoints[i + 1] + Normal * (aHalf[i + 1] + Grow), aPoints[i + 1] - Normal * (aHalf[i + 1] + Grow));
+			Graphics()->QuadsDrawFreeform(&Item, 1);
+		}
+		Graphics()->QuadsEnd();
+
+		if(Weapon == WEAPON_HAMMER)
+		{
+			// тяжёлый комок поперёк стебля
+			for(int i = -1; i <= 1; i++)
+				RenderJellyDisc(Tip + Side * (i * 9.0f), 11.0f + Grow, Paint);
+		}
+		else if(Weapon == WEAPON_SHOTGUN)
+		{
+			RenderJellyDisc(Tip + Side * 6.0f, 7.0f + Grow, Paint);
+			RenderJellyDisc(Tip - Side * 6.0f, 7.0f + Grow, Paint);
+		}
+		else if(Weapon == WEAPON_GRENADE)
+		{
+			RenderJellyDisc(Tip, 14.0f + Grow, Paint);
+		}
+		else if(Weapon == WEAPON_GUN || Weapon == WEAPON_LASER)
+		{
+			RenderJellyDisc(Tip, End + Grow, Paint);
+		}
+	}
+
+	if(Weapon == WEAPON_GUN)
+	{
+		RenderJellyDisc(Tip + Forward * 2.0f, 3.0f, Hole);
+	}
+	else if(Weapon == WEAPON_SHOTGUN)
+	{
+		RenderJellyDisc(Tip + Side * 6.0f + Forward * 2.0f, 3.0f, Hole);
+		RenderJellyDisc(Tip - Side * 6.0f + Forward * 2.0f, 3.0f, Hole);
+	}
+	else if(Weapon == WEAPON_GRENADE)
+	{
+		RenderJellyDisc(Tip + Forward * 5.0f, 7.0f, Hole);
+	}
+	else if(Weapon == WEAPON_LASER)
+	{
+		RenderJellyDisc(Tip, 6.0f, ColorRGBA(0.6f, 0.95f, 1.0f, 0.55f * Alpha));
+		RenderJellyDisc(Tip, 3.0f, ColorRGBA(1.0f, 1.0f, 1.0f, Alpha));
+	}
+}
+
 void CRenderTools::RenderJelly(const CTeeRenderInfo *pInfo, vec2 Pos, float Alpha) const
 {
 	constexpr int NUM_POINTS = 28;
