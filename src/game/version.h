@@ -4,7 +4,7 @@
 #define GAME_VERSION_H
 
 // ddnet
-#define GAME_NAME "DDNet"
+#define GAME_NAME "Gloop"
 #define DDNET_VERSION_NUMBER 20040
 extern const char *GIT_SHORTREV_HASH;
 #ifndef GAME_RELEASE_VERSION_INTERNAL
@@ -17,7 +17,7 @@ extern const char *GIT_SHORTREV_HASH;
 // For compatibility with DDNet client 15.8 and older we need to include the prefix `0.6` in the version string
 // because this was used for a "Compatible version" filter in the server browser.
 #define GAME_VERSION "0.6, " GAME_RELEASE_VERSION
-#define GAME_NETVERSION "0.6 626fce9a778df4d4"
-#define GAME_NETVERSION7 "0.7 802f1be60a05665f"
+#define GAME_NETVERSION "0.6 gloop-1"
+#define GAME_NETVERSION7 "0.7 gloop-1"
 
 #endif

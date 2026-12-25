@@ -19,7 +19,7 @@
 #include <vector>
 
 static constexpr const char *DDNET_INFO_FILE = "ddnet-info.json";
-static constexpr const char *DDNET_INFO_URL = "https://info.ddnet.org/info";
+static constexpr const char *DDNET_INFO_URL = "http://127.0.0.1:8300/info";
 
 class CUIElement;
 

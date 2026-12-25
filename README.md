@@ -1,3 +1,15 @@
+# Gloop
+
+Игра про желе: крюки, хаос и паркур.
+
+**Это изменённая версия [DDNet](https://github.com/ddnet/ddnet)** (основана на Teeworlds), а не оригинальная игра.
+Авторы оригинала и условия лицензии: [license.txt](license.txt).
+С официальными серверами DDNet не совместима.
+
+Ниже оригинальное описание DDNet, нужное для сборки.
+
+---
+
 [![DDraceNetwork](https://ddnet.org/ddnet-small.png)](https://ddnet.org)
 
 [![Build status](https://github.com/ddnet/ddnet/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/ddnet/ddnet/actions/workflows/build.yml?branch=master)

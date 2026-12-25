@@ -262,11 +262,11 @@ public:
 		str_copy(m_aUserdir, "user");
 #else
 		char aFallbackUserdir[IO_MAX_PATH_LENGTH];
-		if(fs_storage_path("DDNet", m_aUserdir, sizeof(m_aUserdir)))
+		if(fs_storage_path("Gloop", m_aUserdir, sizeof(m_aUserdir)))
 		{
 			log_error("storage", "could not determine user directory");
 		}
-		if(fs_storage_path("Teeworlds", aFallbackUserdir, sizeof(aFallbackUserdir)))
+		if(fs_storage_path("Gloop", aFallbackUserdir, sizeof(aFallbackUserdir)))
 		{
 			log_error("storage", "could not determine fallback user directory");
 		}

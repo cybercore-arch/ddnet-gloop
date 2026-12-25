@@ -2123,7 +2123,7 @@ void CServer::OnNetMsgInfo(int ClientId, const char *pVersion, const char *pPass
 	if(m_aClients[ClientId].m_State != CClient::STATE_PREAUTH && m_aClients[ClientId].m_State != CClient::STATE_AUTH)
 		return;
 
-	if(str_comp(pVersion, GameServer()->NetVersion()) != 0 && str_comp(pVersion, "0.7 802f1be60a05665f") != 0)
+	if(str_comp(pVersion, GameServer()->NetVersion()) != 0 && str_comp(pVersion, GAME_NETVERSION7) != 0)
 	{
 		// wrong version
 		char aReason[256];
