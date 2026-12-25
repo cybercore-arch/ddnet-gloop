@@ -1,0 +1,43 @@
+name: Сборка для Windows
+
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      CARGO_HTTP_MULTIPLEXING: false
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        submodules: recursive
+
+    - name: Install Vulkan SDK
+      uses: humbletim/install-vulkan-sdk@v1.2
+      with:
+        version: 1.3.296.0
+        cache: true
+
+    - name: Cache Rust dependencies
+      uses: Swatinem/rust-cache@v2.9.2
+
+    - name: Build
+      run: |
+        mkdir release
+        cd release
+        cmake -A x64 -DEXCEPTION_HANDLING=ON -DVULKAN=ON -DCMAKE_BUILD_TYPE=Release ..
+        cmake --build . --config Release --target package_default --parallel
+        mkdir artifacts
+        mv *-win64.zip artifacts
+
+    - name: Upload
+      uses: actions/upload-artifact@v6
+      with:
+        name: gloop-windows
+        path: release/artifacts
