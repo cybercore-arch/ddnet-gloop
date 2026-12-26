@@ -523,8 +523,8 @@ Deaths
 Enable game sounds
 == Habilitar sons do jogo
 
-DDNet Client needs to be restarted to complete update!
-== O Cliente DDNet precisa ser reiniciado para completar a atualização!
+Gloop Client needs to be restarted to complete update!
+== O Cliente Gloop precisa ser reiniciado para completar a atualização!
 
 Max Screenshots
 == Máximo de capturas de tela
@@ -583,8 +583,8 @@ Check now
 Exclude
 == Excluir
 
-DDNet Client updated!
-== DDNet Client atualizado!
+Gloop Client updated!
+== Gloop Client atualizado!
 
 Internet
 == Internet
@@ -601,8 +601,8 @@ Automatically take statboard screenshot
 System message
 == Mensagem do sistema
 
-DDNet %s is available:
-== DDNet %s está disponível:
+Gloop %s is available:
+== Gloop %s está disponível:
 
 News
 == Novidades
@@ -640,8 +640,8 @@ Net
 Miscellaneous
 == Diversos
 
-Loading DDNet Client
-== Carregando DDNet Client
+Loading Gloop Client
+== Carregando Gloop Client
 
 FPM
 == FPM
@@ -661,8 +661,8 @@ Best
 Enable regular chat sound
 == Habilitar som comum de chat
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
 Normal message
 == Mensagem normal
@@ -736,8 +736,8 @@ Unfinished map
 Deactivate
 == Desativar
 
-Welcome to DDNet
-== Bem-vindo ao DDNet
+Welcome to Gloop
+== Bem-vindo ao Gloop
 
 Activate
 == Ativar
@@ -757,8 +757,8 @@ Vanilla skins only
 Date
 == Data
 
-Show DDNet map finishes in server browser
-== Mostrar finalizações de mapas do DDNet no navegador do servidor
+Show Gloop map finishes in server browser
+== Mostrar finalizações de mapas do Gloop no navegador do servidor
 
 transmits your player name to info.ddnet.org
 == transmite seu nome de jogador para info.ddnet.org
@@ -784,8 +784,8 @@ Downloading %s:
 Filter connecting players
 == Filtrar jogadores se conectando
 
-DDNet %s is out!
-== DDNet %s está disponível!
+Gloop %s is out!
+== Gloop %s está disponível!
 
 Disconnect Dummy
 == Desconectar dummy
@@ -1975,8 +1975,8 @@ Active: Fire
 Active: Hook
 == Ativo: Gancho
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
-== "%s" não é compatível com pnglite e não pode ser carregado por versões antigas do DDNet:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
+== "%s" não é compatível com pnglite e não pode ser carregado por versões antigas do Gloop:
 
 [Spectating Camera Mode Icon]
 AUTO

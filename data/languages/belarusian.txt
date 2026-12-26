@@ -533,8 +533,8 @@ Connected
 Loading map file from storage
 == Загрузка файла карты са сховішча
 
-Loading DDNet Client
-== Загрузка кліента DDNet
+Loading Gloop Client
+== Загрузка кліента Gloop
 
 Why are you slowmo replaying to read this?
 == Навошта вы запавольваеце прайграванне каб прачытаць гэта?
@@ -608,8 +608,8 @@ Reconnect in %d sec
 Render demo
 == Рэндэр дэма
 
-Welcome to DDNet
-== Запрашаем у DDNet
+Welcome to Gloop
+== Запрашаем у Gloop
 
 DDraceNetwork is a cooperative online game where the goal is for you and your group of tees to reach the finish line of the map. As a newcomer you should start on Novice servers, which host the easiest maps. Consider the ping to choose a server close to you.
 == DDraceNetwork — гэта кааператыўная анлайн гульня, дзе мэта для вас і вашай групы Tee — дабрацца да фінішнай лініі карты. Як навічку, вам варта пачаць на Novice серверах, дзе размешчаны самыя простыя карты. Улічвайце пінг, каб выбраць блізкі да вас сервер.
@@ -653,7 +653,7 @@ Join Tutorial Server
 Skip Tutorial
 == Прапусціць навучанне
 
-Show DDNet map finishes in server browser
+Show Gloop map finishes in server browser
 == Пазначаць пройдзеныя карты ў браўзэры
 
 transmits your player name to info.ddnet.org
@@ -1099,13 +1099,13 @@ Background music volume
 Appearance
 == Выгляд
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
 Assets
 == Тэкстуры
 
-DDNet Client needs to be restarted to complete update!
+Gloop Client needs to be restarted to complete update!
 == Патрабуецца перазапусціць кліент DDnet для завяршэння абнаўлення!
 
 HUD
@@ -1324,8 +1324,8 @@ Chat command (e.g. showall 1)
 Unregister protocol and file extensions
 == Незарэгістраваны пратакол і пашырэнні файлаў
 
-DDNet %s is available:
-== Даступны DDNet %s:
+Gloop %s is available:
+== Даступны Gloop %s:
 
 Update now
 == Абнавіць зараз
@@ -1333,8 +1333,8 @@ Update now
 Updating…
 == Абнаўленне…
 
-DDNet Client updated!
-== Кліент DDNet абнаўлён!
+Gloop Client updated!
+== Кліент Gloop абнаўлён!
 
 No updates available
 == Няма даступных абнаўленняў
@@ -1397,8 +1397,8 @@ Editor
 Play
 == Гуляць
 
-DDNet %s is out!
-== Выйшаў DDNet %s!
+Gloop %s is out!
+== Выйшаў Gloop %s!
 
 Downloading %s:
 == Спампоўка %s:
@@ -1811,8 +1811,8 @@ Could not connect dummy
 No demo with this filename exists
 == Дэма з такім імем файла не існуе
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
-== "%s" не сумяшчальный з pnglite и не можа быць загружаны старымі версіямі DDNet:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
+== "%s" не сумяшчальный з pnglite и не можа быць загружаны старымі версіямі Gloop:
 
 Some fonts could not be loaded. Check the local console for details.
 == Некаторыя шрыфты не атрымалася загрузіць. Для атрымання дэталей праверце лакальную кансоль.

@@ -561,8 +561,8 @@ Connected
 Loading map file from storage
 == Načítanie súboru mapy z úložiska
 
-Loading DDNet Client
-== Načítanie DDNet Klienta
+Loading Gloop Client
+== Načítanie Gloop Klienta
 
 Why are you slowmo replaying to read this?
 == Prečo prehrávate pomaly kvôli tomuto?
@@ -714,8 +714,8 @@ Restart
 Are you sure that you want to restart?
 == Naozaj chcete reštartovať hru?
 
-Welcome to DDNet
-== Vitajte na DDNete
+Welcome to Gloop
+== Vitajte na Gloope
 
 DDraceNetwork is a cooperative online game where the goal is for you and your group of tees to reach the finish line of the map. As a newcomer you should start on Novice servers, which host the easiest maps. Consider the ping to choose a server close to you.
 == DDraceNetwork je kooperatívna online hra, kde je cieľom pre vás a vašu skupinu dosiahnuť cieľovú čiaru mapy. Ako nováčik by ste mali začať na začínajúcich serveroch, ktoré hosťujú najjednoduchšie mapy. Zvážte ping a vyberte si server, ktorý je vám najbližšie.
@@ -780,8 +780,8 @@ Join Tutorial Server
 Skip Tutorial
 == Preskočiť výuku
 
-Show DDNet map finishes in server browser
-== Zobraziť dokončenie DDNet máp v prehliadači servera
+Show Gloop map finishes in server browser
+== Zobraziť dokončenie Gloop máp v prehliadači servera
 
 transmits your player name to info.ddnet.org
 == prenesie vaše meno hráča na info.ddnet.org
@@ -1341,14 +1341,14 @@ Background music volume
 Appearance
 == Vzhľad
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
 Assets
 == Aktíva
 
-DDNet Client needs to be restarted to complete update!
-== Na dokončenie aktualizácie je nutné reštartovať klienta DDNet!
+Gloop Client needs to be restarted to complete update!
+== Na dokončenie aktualizácie je nutné reštartovať klienta Gloop!
 
 HUD
 == HUD
@@ -1596,8 +1596,8 @@ Chat command (e.g. showall 1)
 Unregister protocol and file extensions
 == Odregistrovať protokol a prípony súborov
 
-DDNet %s is available:
-== DDNet %s je k dispozícii:
+Gloop %s is available:
+== Gloop %s je k dispozícii:
 
 Update now
 == Aktualizovať teraz
@@ -1605,8 +1605,8 @@ Update now
 Updating…
 == Aktualizácia…
 
-DDNet Client updated!
-== DDNet Klient aktualizovaný!
+Gloop Client updated!
+== Gloop Klient aktualizovaný!
 
 No updates available
 == Nie sú k dispozícii žiadne aktualizácie
@@ -1663,8 +1663,8 @@ Server executable not found, can't run server
 Play
 == Hrať
 
-DDNet %s is out!
-== DDNet %s je vonku!
+Gloop %s is out!
+== Gloop %s je vonku!
 
 Downloading %s:
 == Sťahovanie %s:
@@ -1882,8 +1882,8 @@ Out of VRAM. Try setting 'cl_skins_loaded_max' to a lower value or remove custom
 No demo with this filename exists
 == Neexistuje žiadny záznam s týmto názvom
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
-== "%s" nie je kompatibilný s pnglite a nemožno ho načítať starými DDNet verziami:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
+== "%s" nie je kompatibilný s pnglite a nemožno ho načítať starými Gloop verziami:
 
 Some fonts could not be loaded. Check the local console for details.
 == Niektoré písma nemohli byť načítané. Podrobnosti nájdete v miestnej konzole.

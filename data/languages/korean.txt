@@ -523,8 +523,8 @@ Browser
 Ghost
 == 고스트
 
-Loading DDNet Client
-== DDNet 클라이언트 로딩 중
+Loading Gloop Client
+== Gloop 클라이언트 로딩 중
 
 Reconnect in %d sec
 == %d 초 후 재접속
@@ -547,8 +547,8 @@ Disconnect Dummy
 Are you sure that you want to disconnect your dummy?
 == 더미 연결을 해제하시겠습니까?
 
-Welcome to DDNet
-== DDNet에 오신 것을 환영합니다
+Welcome to Gloop
+== Gloop에 오신 것을 환영합니다
 
 DDraceNetwork is a cooperative online game where the goal is for you and your group of tees to reach the finish line of the map. As a newcomer you should start on Novice servers, which host the easiest maps. Consider the ping to choose a server close to you.
 == DDraceNetwork는 온라인 협동 게임으로, 당신과 당신의 Tee 동료들이 맵의 결승선에 도달하는 것이 목표입니다. 당신이 초보자라면 가장 난이도가 낮은 맵들로 구성된 Novice 서버에서 시작할 것을 권장합니다. 핑을 고려해 당신의 근처에 있는 서버를 선택하십시오.
@@ -580,8 +580,8 @@ Speed
 Video name:
 == 동영상 이름:
 
-Show DDNet map finishes in server browser
-== DDNet 맵 완주를 서버 브라우저에 표시
+Show Gloop map finishes in server browser
+== Gloop 맵 완주를 서버 브라우저에 표시
 
 transmits your player name to info.ddnet.org
 == info.ddnet.org에 당신의 닉네임을 전송함
@@ -838,14 +838,14 @@ Background music volume
 HUD
 == HUD
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
 Assets
 == 에셋
 
-DDNet Client needs to be restarted to complete update!
-== 업데이트 완료를 위해 DDNet 클라이언트 재시작이 필요합니다!
+Gloop Client needs to be restarted to complete update!
+== 업데이트 완료를 위해 Gloop 클라이언트 재시작이 필요합니다!
 
 Show score
 == 점수 표시
@@ -949,8 +949,8 @@ Run on join
 Chat command (e.g. showall 1)
 == 채팅 명령어 (예시: showall 1)
 
-DDNet %s is available:
-== DDNet %s 사용 가능:
+Gloop %s is available:
+== Gloop %s 사용 가능:
 
 Update now
 == 지금 업데이트
@@ -958,8 +958,8 @@ Update now
 Updating…
 == 업데이트 중…
 
-DDNet Client updated!
-== DDNet 클라이언트가 업데이트됐습니다!
+Gloop Client updated!
+== Gloop 클라이언트가 업데이트됐습니다!
 
 No updates available
 == 현재 업데이트 사항 없음
@@ -1013,8 +1013,8 @@ Editor
 Play
 == 플레이
 
-DDNet %s is out!
-== DDNet %s 이(가) 공개됐습니다!
+Gloop %s is out!
+== Gloop %s 이(가) 공개됐습니다!
 
 Downloading %s:
 == %s 다운로드 중:
@@ -1759,8 +1759,8 @@ Error saving settings
 The width of texture %s is not divisible by %d, or the height is not divisible by %d, which might cause visual bugs.
 == 텍스처 %s 의 너비를 %d (으)로 나눌 수 없거나 높이를 %d (으)로 나눌 수 없습니다. 이는 시각적 오류를 발생시킬 수 있습니다.
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
-== "%s"은(는) pnglite와 호환되지 않으므로 DDNet의 이전 버전에서는 로딩할 수 없습니다.
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
+== "%s"은(는) pnglite와 호환되지 않으므로 Gloop의 이전 버전에서는 로딩할 수 없습니다.
 
 Loading demo file from storage
 == 저장공간에서 데모 파일 로딩 중
@@ -2517,10 +2517,10 @@ Preview visibilities
 == 미리보기 표시
 
 You can manage your touch controls settings on this page. Only changes that are saved will be available after restarting the client. You can share your touch controls with others by exporting them to the clipboard.\n\nYou can find more detailed information about the touch controls on the DDNet Wiki.
-== 이 페이지에서 터치 조작 설정을 관리하실 수 있습니다. 클라이언트를 재시작한 후에는 저장된 변경사항만이 유지됩니다. 터치 조작을 클립보드로 내보내면 다른 사람에게 공유할 수 있습니다.\n\nDDNet 위키에서 터치 조작에 대한 더 자세한 정보를 찾으실 수 있습니다.
+== 이 페이지에서 터치 조작 설정을 관리하실 수 있습니다. 클라이언트를 재시작한 후에는 저장된 변경사항만이 유지됩니다. 터치 조작을 클립보드로 내보내면 다른 사람에게 공유할 수 있습니다.\n\nGloop 위키에서 터치 조작에 대한 더 자세한 정보를 찾으실 수 있습니다.
 
 Open DDNet Wiki
-== DDNet 위키 열기
+== Gloop 위키 열기
 
 Buttons with this behavior execute console commands like regular key binds.
 == 이 행위에 대한 버튼은 콘솔 명령어 일반 키 바인드와 같은 콘솔 명령어를 실행합니다.

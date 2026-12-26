@@ -4,8 +4,8 @@ Connected
 Loading map file from storage
 == Ŝargas mapdosieron el konservejo
 
-Loading DDNet Client
-== Ŝargas DDNet-klienton
+Loading Gloop Client
+== Ŝargas Gloop-klienton
 
 Warning
 == Averto
@@ -121,8 +121,8 @@ Disconnect Dummy
 Are you sure that you want to disconnect your dummy?
 == Ĉu vi certas ke vi volas malkonektigi vian pupon?
 
-Welcome to DDNet
-== Bonvenon en DDNet
+Welcome to Gloop
+== Bonvenon en Gloop
 
 Please enter your nickname below.
 == Bonvolu entajpi vian kromnomon sube.
@@ -409,14 +409,14 @@ Graphics
 Sound
 == Sono
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
 Assets
 == Bildoj
 
-DDNet Client needs to be restarted to complete update!
-== DDNet necesas esti relanĉota por kompletigi la ĝisdatigon!
+Gloop Client needs to be restarted to complete update!
+== Gloop necesas esti relanĉota por kompletigi la ĝisdatigon!
 
 You must restart the game for all settings to take effect.
 == Vi devas relanci la ludon por aktivigi ĉiujn agordojn.
@@ -436,8 +436,8 @@ Normal message
 Preview
 == Antaŭrigardo
 
-DDNet %s is available:
-== DDNet %s estas disponebla:
+Gloop %s is available:
+== Gloop %s estas disponebla:
 
 Update now
 == Ĝisdatigi nun
@@ -482,8 +482,8 @@ Editor
 Play
 == Ludi
 
-DDNet %s is out!
-== DDNet %s eldonita!
+Gloop %s is out!
+== Gloop %s eldonita!
 
 Downloading %s:
 == Elŝutado de %s:
@@ -1440,8 +1440,8 @@ Could not resolve connect address '%s'. See local console for details.
 The width of texture %s is not divisible by %d, or the height is not divisible by %d, which might cause visual bugs.
 == La larĝo de teksturo %s ne estas dividebla per %d aŭ la alto ne estas dividebla per %d, kio povas kaŭzi grafikajn erarojn.
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
-== "%s" ne kongruas kun pnglite kaj ne povas esti ŝargita per malnovaj DDNet versioj:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
+== "%s" ne kongruas kun pnglite kaj ne povas esti ŝargita per malnovaj Gloop versioj:
 
 The format of texture %s is not RGBA which will cause visual bugs.
 == La formo de teksturo %s ne estas RGBA kiu kaŭzos grafikajn erarojn.
@@ -1519,8 +1519,8 @@ Chat command (e.g. showall 1)
 Unregister protocol and file extensions
 == Malregistri protokolon kaj dosiersufikson
 
-DDNet Client updated!
-== DDNet-kliento ĝisdatigita!
+Gloop Client updated!
+== Gloop-kliento ĝisdatigita!
 
 No updates available
 == Neniu ĝisdatigo disponebla
@@ -1825,7 +1825,7 @@ There's an unsaved change in the touch controls editor, you might want to save i
 Show ingame HUD
 == 
 
-Show DDNet map finishes in server browser
+Show Gloop map finishes in server browser
 == 
 
 transmits your player name to info.ddnet.org

@@ -544,8 +544,8 @@ Browser
 Ghost
 == Duh
 
-Loading DDNet Client
-== Učitavam DDNet klijent
+Loading Gloop Client
+== Učitavam Gloop klijent
 
 Reconnect in %d sec
 == Ponovo povezivanje za %d sekundi
@@ -568,8 +568,8 @@ Disconnect Dummy
 Are you sure that you want to disconnect your dummy?
 == Da li ste sigurni da želite da prekinete kopiju?
 
-Welcome to DDNet
-== Dobro došli u DDNet
+Welcome to Gloop
+== Dobro došli u Gloop
 
 DDraceNetwork is a cooperative online game where the goal is for you and your group of tees to reach the finish line of the map. As a newcomer you should start on Novice servers, which host the easiest maps. Consider the ping to choose a server close to you.
 == DDraceNetwork je kooperativna onlajn igra u kojoj je cilj da vi i vaša grupa teeova dođete do cilja na mapi. Kao novajlija trebali biste započeti na Novice serverima, na kojima se nalaze najjednostavnije mape. Razmislite o pingu da biste izabrali server koji vam je blizu.
@@ -589,8 +589,8 @@ Speed
 Video name:
 == Naziv videa:
 
-Show DDNet map finishes in server browser
-== Prikaži završetka DDNet mape u pregledaču servera
+Show Gloop map finishes in server browser
+== Prikaži završetka Gloop mape u pregledaču servera
 
 Theme
 == Tema
@@ -790,14 +790,14 @@ Map sound volume
 HUD
 == HUD
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
 Assets
 == Sredstva
 
-DDNet Client needs to be restarted to complete update!
-== Potrebno je ponovo pokrenuti DDNet klijent da biste dovršili ažuriranje!
+Gloop Client needs to be restarted to complete update!
+== Potrebno je ponovo pokrenuti Gloop klijent da biste dovršili ažuriranje!
 
 Show score
 == Prikaži bodove
@@ -877,8 +877,8 @@ Show other players' hook collision lines
 Show tiles layers from BG map
 == Prikaži slojeve pločica sa BG mape
 
-DDNet %s is available:
-== DDNet %s je dostupan:
+Gloop %s is available:
+== Gloop %s je dostupan:
 
 Update now
 == Unapredi sada
@@ -886,8 +886,8 @@ Update now
 Updating…
 == Unapređujem…
 
-DDNet Client updated!
-== DDNet klijent je unapređen!
+Gloop Client updated!
+== Gloop klijent je unapređen!
 
 No updates available
 == Nema dostupnih unapređenja
@@ -932,8 +932,8 @@ Server executable not found, can't run server
 Play
 == Igraj
 
-DDNet %s is out!
-== DDNet %s je izašao!
+Gloop %s is out!
+== Gloop %s je izašao!
 
 Downloading %s:
 == Preuzimanje %s:
@@ -1611,7 +1611,7 @@ Error saving settings
 No demo with this filename exists
 == 
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
 == 
 
 Loading demo file from storage

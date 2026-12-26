@@ -319,7 +319,7 @@ Browser
 Ghost
 == ﺡﻭﺭ ﺖﻟﺎﺣ
 
-Loading DDNet Client
+Loading Gloop Client
 == ﺖﻨﯾﺪﯾﺩ ﺖﻨﯾﻼﮐ ﻥﺩﺮﮐ ﻩﺩﺎﻣﺁ ﻝﺎﺣﺭﺩ
 
 Reconnect in %d sec
@@ -358,7 +358,7 @@ Disconnect Dummy
 Are you sure that you want to disconnect your dummy?
 == ؟ﯽﻨﮐ ﻊﻄﻗ ﻭﺭ ﯽﻣﺍﺩ ﯼﺍﻮﺨﯿﻣ ﯽﻨﺌﻤﻄﻣ
 
-Welcome to DDNet
+Welcome to Gloop
 == ﯼﺪﻣﺁ ﺵﻮﺧ ﺖﻨﯾﺪﯾﺩ ﻪﺑ
 
 DDraceNetwork is a cooperative online game where the goal is for you and your group of tees to reach the finish line of the map. As a newcomer you should start on Novice servers, which host the easiest maps. Consider the ping to choose a server close to you.
@@ -400,7 +400,7 @@ Show ingame HUD
 Video name:
 == ﻮﯾﺪﯾﻭ ﻢﺳﺍ
 
-Show DDNet map finishes in server browser
+Show Gloop map finishes in server browser
 == ﺪﯾﺍ ﻩﺪﻧﺎﺳﺭ ﻡﺎﻤﺗﺍ ﻪﺑ ﻪﮐ ﯽﯾﺎﻫ ﭗﻣ ﻥﺩﺍﺩ ﻥﺎﺸﻧ
 
 Theme
@@ -1144,13 +1144,13 @@ Enable highlighted chat sound
 Appearance
 == ﺮﻫﺎﻇ
 
-DDNet
+Gloop
 == ﺖﻨﯾﺪﯾﺩ
 
 Assets
 == ﺎﻫ ﯽﯾﺍﺭﺍﺩ
 
-DDNet Client needs to be restarted to complete update!
+Gloop Client needs to be restarted to complete update!
 == !ﺩﻮﺷ ﺕﺭﺎﺘﺳﺍ ﯼﺭ ﺪﯾﺎﺑ ﯽﻧﺎﺳﺭﺯﻭﺭ‌ﻪﺑ ﻞﯿﻤﮑﺗ ﯼﺍﺮﺑ ﺖﻨﯾﺪﯾﺩ ﺖﻨﯾﻼﮐ
 
 You must restart the game for all settings to take effect.
@@ -1357,10 +1357,10 @@ Run on join
 Chat command (e.g. showall 1)
 == (showall ١ ﻝﺎﺜﻣ ﻥﺍﻮﻨﻋ ﻪﺑ) ﺖﭼ ﻥﺎﻣﺮﻓ
 
-DDNet %s is available:
+Gloop %s is available:
 == :ﺖﺳﺍ ﺩﻮﺟﻮﻣ ﺖﻨﯾﺪﯾﺩ %s
 
-DDNet Client updated!
+Gloop Client updated!
 == !ﺪﺷ ﺯﻭﺭ ﻪﺑ ﺖﻨﯾﺪﯾﺩ ﺖﻨﯾﻼﮐ
 
 Emoticons
@@ -1393,7 +1393,7 @@ Tutorial
 Server executable not found, can't run server
 == ﺩﺮﮐ ﺍﺮﺟﺍ ﻥﺍﻮﺗ ﯽﻤﻧ ﺍﺭ ﺭﻭﺮﺳ ،ﺪﺸﻧ ﺍﺪﯿﭘ ﺭﻭﺮﺳ ﯽﯾﺍﺮﺟﺍ ﻞﯾﺎﻓ
 
-DDNet %s is out!
+Gloop %s is out!
 == !ﺪﺷ ﺮﺸﺘﻨﻣ %s ﺖﻨﯾﺪﯾﺩ
 
 Loading race demo files
@@ -1868,7 +1868,7 @@ Moved ingame
 The width of texture %s is not divisible by %d, or the height is not divisible by %d, which might cause visual bugs.
 == ﺖﺳﺍ ﻦﻜﻤﻣ ﻪﻛ ،ﺖﺴﯿﻧ ﺐﺳﺎﻨﺘﻣ %s ﺎﺑ ﻥﺁ ﻉﺎﻔﺗﺭﺍ ﺎﯾ ﺖﺴﯿﻧ ﺐﺳﺎﻨﺘﻣ %d ﺎﺑ %d ﺮﭽﺴﻜﺗ ﺽﺮﻋ .ﺩﻮﺷ ىﺮﺼﺑ ىﺎﻫﮒﺎﺑ ﺩﺎﺠﯾﺍ ﺚﻋﺎﺑ ﺖﺳﺍ
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
 == ىﺭﺍﺬﮔﺭﺎﺑ ﺖﻧﺪﯾﺩ ﯽﻤﯾﺪﻗ ىﺎﻫﻪﺨﺴﻧ ﻂﺳﻮﺗ ﺪﻧﺍﻮﺗﯽﻤﻧ ﻭ ﺖﺴﯿﻧ ﺭﺎﮔﺯﺎﺳ pnglite ﺎﺑ "%s" .ﺩﻮﺷ
 
 Some fonts could not be loaded. Check the local console for details.

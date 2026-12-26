@@ -526,8 +526,8 @@ Browser
 Ghost
 == Haamu
 
-Loading DDNet Client
-== Ladataan DDNet-asiakasta
+Loading Gloop Client
+== Ladataan Gloop-asiakasta
 
 Reconnect in %d sec
 == Yhdistää uudelleen %d sekunnissa
@@ -550,8 +550,8 @@ Disconnect Dummy
 Are you sure that you want to disconnect your dummy?
 == Oletko varma, että haluat katkaista nukkeesi yhteyden?
 
-Welcome to DDNet
-== Tervetuloa DDNet:iin
+Welcome to Gloop
+== Tervetuloa Gloop:iin
 
 DDraceNetwork is a cooperative online game where the goal is for you and your group of tees to reach the finish line of the map. As a newcomer you should start on Novice servers, which host the easiest maps. Consider the ping to choose a server close to you.
 == DDraceNetwork on yhteistoiminnallinen verkkopeli, jossa tavoitteena on, että sinä ja teeryhmäsi saavuttavat kentän maaliviivan. Alokkaana sinun kannattaisi aloittaa Novice-palvelimilla, jotka isännöivät helpoimiä kenttiä. Huomioi viive valitaksesi lähellä olevan palvelimen.
@@ -580,8 +580,8 @@ Speed
 Video name:
 == Videon nimi:
 
-Show DDNet map finishes in server browser
-== Näytä DDNet kenttäläpäisyt palvelinselaimessa
+Show Gloop map finishes in server browser
+== Näytä Gloop kenttäläpäisyt palvelinselaimessa
 
 transmits your player name to info.ddnet.org
 == lähettää nimimerkkisi osoitteeseen info.ddnet.org
@@ -823,11 +823,11 @@ Background music volume
 HUD
 == HUD
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
-DDNet Client needs to be restarted to complete update!
-== DDNet-asiakas täytyy käynnistää uudelleen latauksen viimeistelemiseksi
+Gloop Client needs to be restarted to complete update!
+== Gloop-asiakas täytyy käynnistää uudelleen latauksen viimeistelemiseksi
 
 Show score
 == Näytä pistemäärä
@@ -913,8 +913,8 @@ Background
 Use current map as background
 == Käytä nykyistä kenttää taustana
 
-DDNet %s is available:
-== DDNet %s on saatavilla:
+Gloop %s is available:
+== Gloop %s on saatavilla:
 
 Update now
 == Päivitä nyt
@@ -922,8 +922,8 @@ Update now
 Updating…
 == Päivitetään…
 
-DDNet Client updated!
-== DDNet-asiakas on päivitetty!
+Gloop Client updated!
+== Gloop-asiakas on päivitetty!
 
 No updates available
 == Ei päivityksiä saatavilla
@@ -965,8 +965,8 @@ Editor
 Play
 == Pelaa
 
-DDNet %s is out!
-== DDNet %s on julkaistu!
+Gloop %s is out!
+== Gloop %s on julkaistu!
 
 Downloading %s:
 == Päivitetään %s:
@@ -1782,7 +1782,7 @@ Could not connect dummy
 No demo with this filename exists
 == 
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
 == 
 
 Some fonts could not be loaded. Check the local console for details.

@@ -256,7 +256,7 @@ public:
 	void RenderJelly(const CTeeRenderInfo *pInfo, vec2 Pos, float Alpha) const;
 	void RenderJellyDisc(vec2 Center, float Radius, ColorRGBA Color) const;
 	// оружие-отросток: растёт из Base под углом Angle, Bend изгибает кончик
-	void RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float Bend, float Stretch, ColorRGBA Color, float Alpha) const;
+	void RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float Bend, float Stretch, ColorRGBA Color, float Alpha, float Scale = 1.0f) const;
 	// renders an idle tee so that it is visually centered at Center
 	void RenderIdleTeeAtCenter(const CTeeRenderInfo *pInfo, vec2 Center, int Emote = EMOTE_NORMAL, vec2 Dir = vec2(1.0f, 0.0f), float Alpha = 1.0f) const;
 

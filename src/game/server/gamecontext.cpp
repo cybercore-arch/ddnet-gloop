@@ -1266,7 +1266,7 @@ void CGameContext::OnTick()
 			{
 				if(!g_Config.m_SvVanillaConnections)
 				{
-					Server()->Kick(i, "Old Teeworlds 0.6 versions are unsupported. Use DDNet client or Teeworlds 0.7");
+					Server()->Kick(i, "Old Teeworlds 0.6 versions are unsupported. Use the Gloop client or Teeworlds 0.7");
 					continue;
 				}
 				m_apPlayers[i]->m_DDNetVersionKickTick = -1;
@@ -1617,7 +1617,7 @@ void CGameContext::OnClientDirectInput(int ClientId, const void *pInput)
 	int Flags = pPlayerInput->m_PlayerFlags;
 	if((Flags & 256) || (Flags & 512))
 	{
-		Server()->Kick(ClientId, "please update your client or use DDNet client");
+		Server()->Kick(ClientId, "please update your client or use the Gloop client");
 	}
 }
 
@@ -1792,7 +1792,7 @@ void CGameContext::OnClientEnter(int ClientId)
 		if(g_Config.m_SvShowOthersDefault > SHOW_OTHERS_OFF)
 		{
 			if(g_Config.m_SvShowOthers)
-				SendChatTarget(ClientId, "You can see other players. To disable this use DDNet client and type /showothers");
+				SendChatTarget(ClientId, "You can see other players. To disable this use the Gloop client and type /showothers");
 
 			m_apPlayers[ClientId]->m_ShowOthers = g_Config.m_SvShowOthersDefault;
 		}

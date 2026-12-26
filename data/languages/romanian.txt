@@ -582,8 +582,8 @@ Loading demo file from storage
 Some fonts could not be loaded. Check the local console for details.
 == Unele fonturi nu au putut fi încărcate. Verificați consola pentru detalii.
 
-Loading DDNet Client
-== Se încarcă client-ul DDNet
+Loading Gloop Client
+== Se încarcă client-ul Gloop
 
 Initializing components
 == Se inițializează componentele
@@ -721,8 +721,8 @@ Restart
 Are you sure that you want to restart?
 == Ești sigur că vrei să repornești?
 
-Welcome to DDNet
-== Bine ai venit pe DDNet
+Welcome to Gloop
+== Bine ai venit pe Gloop
 
 DDraceNetwork is a cooperative online game where the goal is for you and your group of tees to reach the finish line of the map. As a newcomer you should start on Novice servers, which host the easiest maps. Consider the ping to choose a server close to you.
 == DDraceNetwork este un joc online cooperativ în care scopul tău și al grupului tău este să ajungeți la linia de sosire a hărții. Ca începător, ar trebui să începi pe serverele Novice, care găzduiesc cele mai ușoare hărți. Ține cont de ping pentru a alege un server aproape de tine.
@@ -793,8 +793,8 @@ Join Tutorial Server
 Skip Tutorial
 == Sari peste tutorial
 
-Show DDNet map finishes in server browser
-== Afișează finalizările hărților DDNet în browserul de servere
+Show Gloop map finishes in server browser
+== Afișează finalizările hărților Gloop în browserul de servere
 
 transmits your player name to info.ddnet.org
 == transmite numele tău de jucător către info.ddnet.org
@@ -1486,14 +1486,14 @@ Tee
 Appearance
 == Apariție
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
 Assets
 == Resurse
 
-DDNet Client needs to be restarted to complete update!
-== Clientul DDNet trebuie repornit pentru a finaliza actualizarea!
+Gloop Client needs to be restarted to complete update!
+== Clientul Gloop trebuie repornit pentru a finaliza actualizarea!
 
 HUD
 == Interfață
@@ -1771,8 +1771,8 @@ Chat command (e.g. showall 1)
 Unregister protocol and file extensions
 == Deregistrează protocolul și extensiile fișierelor
 
-DDNet %s is available:
-== DDNet %s este disponibil:
+Gloop %s is available:
+== Gloop %s este disponibil:
 
 Update now
 == Actualizează acum
@@ -1780,8 +1780,8 @@ Update now
 Updating…
 == Se actualizează…
 
-DDNet Client updated!
-== Clientul DDNet a fost actualizat!
+Gloop Client updated!
+== Clientul Gloop a fost actualizat!
 
 No updates available
 == Nu există actualizări disponibile
@@ -1853,8 +1853,8 @@ Server executable not found, can't run server
 Play
 == Joacă
 
-DDNet %s is out!
-== DDNet %s a fost lansat!
+Gloop %s is out!
+== Gloop %s a fost lansat!
 
 Downloading %s:
 == Descarcă %s:
@@ -1975,8 +1975,8 @@ Moved ingame
 https://wiki.ddnet.org/wiki/Mapping
 == https://wiki.ddnet.org/wiki/Mapping
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
-== "%s" nu este compatibilă cu pnglite și nu poate fi încărcată de versiunile vechi DDNet:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
+== "%s" nu este compatibilă cu pnglite și nu poate fi încărcată de versiunile vechi Gloop:
 
 [Spectating Camera Mode Icon]
 AUTO

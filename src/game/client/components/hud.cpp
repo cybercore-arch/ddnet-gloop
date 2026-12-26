@@ -927,10 +927,11 @@ void CHud::RenderPlayerState(const int ClientId)
 			}
 			if(pPlayer->m_Weapon != Weapon)
 				Graphics()->SetColor(1.0f, 1.0f, 1.0f, 0.4f);
-			Graphics()->QuadsSetRotation(pi * 7 / 4);
-			Graphics()->TextureSet(GameClient()->m_GameSkin.m_aSpritePickupWeapons[Weapon]);
-			Graphics()->RenderQuadContainerAsSprite(m_HudQuadContainerIndex, m_aWeaponOffset[Weapon], x, y);
-			Graphics()->QuadsSetRotation(0);
+			// Gloop: вместо картинки маленький желейный отросток
+			const float Angle = -pi / 4.0f;
+			const float Alpha = pPlayer->m_Weapon == Weapon ? 1.0f : 0.4f;
+			const ColorRGBA Color = CRenderTools::JellyColor(&GameClient()->m_aClients[ClientId].m_RenderInfo);
+			RenderTools()->RenderJellyWeapon(Weapon, vec2(x, y) - direction(Angle) * 7.0f, Angle, 0.0f, 1.0f, Color, Alpha, 0.27f);
 			Graphics()->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
 			x += aWeaponWidth[Weapon];
 		}

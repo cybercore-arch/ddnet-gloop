@@ -532,8 +532,8 @@ Show kill messages
 Show ghost
 == Mostrar el fantasma
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
 No updates available
 == No hi ha actualitzacions disponibles
@@ -559,8 +559,8 @@ Deaths
 Enable game sounds
 == Activar sons del joc
 
-DDNet Client needs to be restarted to complete update!
-== El client DDNet necessita reiniciar-se per completar l'actualització!
+Gloop Client needs to be restarted to complete update!
+== El client Gloop necessita reiniciar-se per completar l'actualització!
 
 Show others
 == Mostrar altres
@@ -622,8 +622,8 @@ System message
 Enable long pain sound (used when shooting in freeze)
 == Activar el so de dolor llarg (quan dispares congelat)
 
-DDNet %s is available:
-== DDNet %s està disponible:
+Gloop %s is available:
+== Gloop %s està disponible:
 
 Updating…
 == Actualitzant…
@@ -649,8 +649,8 @@ Suicides
 Net
 == Net
 
-Loading DDNet Client
-== Carregant el client DDNet
+Loading Gloop Client
+== Carregant el client Gloop
 
 FPM
 == FPM
@@ -706,8 +706,8 @@ Enable highlighted chat sound
 AntiPing: predict weapons
 == AntiPing: predir armes
 
-DDNet Client updated!
-== El client DDNet s'ha actualitzat!
+Gloop Client updated!
+== El client Gloop s'ha actualitzat!
 
 Highlighted message
 == Missatge destacat
@@ -736,8 +736,8 @@ Unfinished map
 Deactivate
 == Desactivar
 
-Welcome to DDNet
-== Benvingut a DDNet
+Welcome to Gloop
+== Benvingut a Gloop
 
 Activate
 == Activar
@@ -757,7 +757,7 @@ Vanilla skins only
 Date
 == Data
 
-Show DDNet map finishes in server browser
+Show Gloop map finishes in server browser
 == Mostrar finalitzacions de mapes en el buscador de servidors
 
 transmits your player name to info.ddnet.org
@@ -805,8 +805,8 @@ Video name:
 Filter connecting players
 == Filtrar els jugadors connectant-se
 
-DDNet %s is out!
-== DDNet %s ja està disponible!
+Gloop %s is out!
+== Gloop %s ja està disponible!
 
 Downloading %s:
 == Descarregant %s:
@@ -1203,7 +1203,7 @@ Error saving settings
 No demo with this filename exists
 == 
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
 == 
 
 Preparing demo playback

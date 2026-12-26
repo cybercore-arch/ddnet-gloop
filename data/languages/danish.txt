@@ -520,8 +520,8 @@ Browser
 Ghost
 == Spøgelse
 
-Loading DDNet Client
-== Indlæser DDNet Klient
+Loading Gloop Client
+== Indlæser Gloop Klient
 
 Reconnect in %d sec
 == Tilslut igen om %d sek
@@ -544,8 +544,8 @@ Disconnect Dummy
 Are you sure that you want to disconnect your dummy?
 == Er du sikker på, at du vil afbryde din dummy?
 
-Welcome to DDNet
-== Velkommen til DDNet
+Welcome to Gloop
+== Velkommen til Gloop
 
 DDraceNetwork is a cooperative online game where the goal is for you and your group of tees to reach the finish line of the map. As a newcomer you should start on Novice servers, which host the easiest maps. Consider the ping to choose a server close to you.
 == DDraceNetwork er et samarbejdsvilligt onlinespil, hvor målet er, at du og din gruppe tees når målstregen på banen. Som nybegynder burde du starte på Novice-servere, som har de nemmeste maps. Overvej ping for at vælge en server tæt på dig.
@@ -574,8 +574,8 @@ Speed
 Video name:
 == Video navn:
 
-Show DDNet map finishes in server browser
-== Vis gennemførte DDNet baner i serverbrowseren
+Show Gloop map finishes in server browser
+== Vis gennemførte Gloop baner i serverbrowseren
 
 transmits your player name to info.ddnet.org
 == sender dit spillernavn til info.ddnet.org
@@ -805,14 +805,14 @@ Background music volume
 HUD
 == HUD
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
 Assets
 == Assets
 
-DDNet Client needs to be restarted to complete update!
-== DDNet Klient skal genstartes for at fuldføre opdateringen!
+Gloop Client needs to be restarted to complete update!
+== Gloop Klient skal genstartes for at fuldføre opdateringen!
 
 Show score
 == Vis score
@@ -904,8 +904,8 @@ Use current map as background
 Show tiles layers from BG map
 == Vis fliselag fra baggrundsbanen
 
-DDNet %s is available:
-== DDNet %s er tilgængelig:
+Gloop %s is available:
+== Gloop %s er tilgængelig:
 
 Update now
 == Opdater nu
@@ -913,8 +913,8 @@ Update now
 Updating…
 == Opdaterer…
 
-DDNet Client updated!
-== DDNet Klient opdateret!
+Gloop Client updated!
+== Gloop Klient opdateret!
 
 No updates available
 == Ingen opdateringer tilgængelige
@@ -965,8 +965,8 @@ Editor
 Play
 == Spil
 
-DDNet %s is out!
-== DDNet %s er ude!
+Gloop %s is out!
+== Gloop %s er ude!
 
 Downloading %s:
 == Downloader %s:
@@ -1090,8 +1090,8 @@ Error saving settings
 The width of texture %s is not divisible by %d, or the height is not divisible by %d, which might cause visual bugs.
 == Bredden af tekstur %s er ikke delelig med %d, eller højden er ikke delelig med %d, hvilket kan forårsage visuelle fejl.
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
-== "%s" er ikke kompatibel med pnglite og kan ikke indlæses af gamle DDNet-versioner:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
+== "%s" er ikke kompatibel med pnglite og kan ikke indlæses af gamle Gloop-versioner:
 
 The format of texture %s is not RGBA which will cause visual bugs.
 == Formatet på tekstur %s er ikke RGBA, hvilket vil forårsage visuelle fejl.

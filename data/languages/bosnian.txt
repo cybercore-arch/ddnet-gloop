@@ -517,8 +517,8 @@ Browser
 Ghost
 == Duh
 
-Loading DDNet Client
-== Učitavanje DDNet Klijenta
+Loading Gloop Client
+== Učitavanje Gloop Klijenta
 
 Reconnect in %d sec
 == Rekonetovanje za %d sekundi
@@ -541,8 +541,8 @@ Disconnect Dummy
 Are you sure that you want to disconnect your dummy?
 == Da li ste sigurni da želite diskonektovati dummy-a?
 
-Welcome to DDNet
-== Dobrodošli na DDNet
+Welcome to Gloop
+== Dobrodošli na Gloop
 
 DDraceNetwork is a cooperative online game where the goal is for you and your group of tees to reach the finish line of the map. As a newcomer you should start on Novice servers, which host the easiest maps. Consider the ping to choose a server close to you.
 == DDraceNetwork je kooperativna online igra gdje je cilj da ti i tvoja grupa igrača dođete do finiša na mapi. Kao početnik trebalo bi da počneš igrati na Novice serverima, gdje se nalaze najlakše mape. U zavisnosti od ping-a izaberite server najbliži vama.
@@ -559,8 +559,8 @@ Please enter your nickname below.
 Video name:
 == Ime videa:
 
-Show DDNet map finishes in server browser
-== Prikaži završene DDNet mape u pretraživaču za servere
+Show Gloop map finishes in server browser
+== Prikaži završene Gloop mape u pretraživaču za servere
 
 transmits your player name to info.ddnet.org
 == prenosi tvoje ime na info.ddnet.org
@@ -586,8 +586,8 @@ Countries
 Types
 == Tipovi
 
-DDNet %s is out!
-== DDNet %s je dostupan!
+Gloop %s is out!
+== Gloop %s je dostupan!
 
 Downloading %s:
 == Preuzimanje %s:
@@ -595,8 +595,8 @@ Downloading %s:
 Update failed! Check log…
 == Ažuriranje neuspješno! Provjeri log…
 
-DDNet Client updated!
-== DDNet Klijent ažuriran!
+Gloop Client updated!
+== Gloop Klijent ažuriran!
 
 Update now
 == Ažuriraj sad
@@ -751,8 +751,8 @@ Enable highlighted chat sound
 Map sound volume
 == Glasnoća zvuka mape
 
-DDNet Client needs to be restarted to complete update!
-== DDNet Klijent mora da se restartuje da bi završio ažuriranje!
+Gloop Client needs to be restarted to complete update!
+== Gloop Klijent mora da se restartuje da bi završio ažuriranje!
 
 Show score
 == Prikaži bodove
@@ -832,8 +832,8 @@ Show other players' hook collision lines
 Show tiles layers from BG map
 == Prikaži slojeve od pozadinske mape
 
-DDNet %s is available:
-== DDNet %s je dostupan:
+Gloop %s is available:
+== Gloop %s je dostupan:
 
 Updating…
 == Ažuriranje…
@@ -956,7 +956,7 @@ No demo with this filename exists
 The width of texture %s is not divisible by %d, or the height is not divisible by %d, which might cause visual bugs.
 == 
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
 == 
 
 The format of texture %s is not RGBA which will cause visual bugs.
@@ -2031,7 +2031,7 @@ Tee
 Appearance
 == 
 
-DDNet
+Gloop
 == 
 
 Assets

@@ -520,8 +520,8 @@ Browser
 Ghost
 == Pantasma
 
-Loading DDNet Client
-== Cargando o cliente DDNet
+Loading Gloop Client
+== Cargando o cliente Gloop
 
 Reconnect in %d sec
 == Reconectando en %d seg
@@ -544,8 +544,8 @@ Disconnect Dummy
 Are you sure that you want to disconnect your dummy?
 == Estás seguro de que queres desconectar o teu dummy?
 
-Welcome to DDNet
-== Benvido a DDNet
+Welcome to Gloop
+== Benvido a Gloop
 
 DDraceNetwork is a cooperative online game where the goal is for you and your group of tees to reach the finish line of the map. As a newcomer you should start on Novice servers, which host the easiest maps. Consider the ping to choose a server close to you.
 == DDraceNetwork é un xogo cooperativo en liña onde o obxectivo é que ti e o voso grupo de tees cheguen á meta do mapa. Como recentemente chegado, deberías comezar nos servidores Novice, que aloxan os mapas máis fáciles. Considera o ping para elixir un servidor próximo
@@ -559,8 +559,8 @@ Please enter your nickname below.
 Video name:
 == Nome do vídeo:
 
-Show DDNet map finishes in server browser
-== Marcar os mapas DDNet acabados no navegador de servidores
+Show Gloop map finishes in server browser
+== Marcar os mapas Gloop acabados no navegador de servidores
 
 transmits your player name to info.ddnet.org
 == transmite o teu nome de xogador a info.ddnet.org
@@ -586,8 +586,8 @@ Countries
 Types
 == Tipos
 
-DDNet %s is out!
-== DDNet %s xa esta dispoñible!
+Gloop %s is out!
+== Gloop %s xa esta dispoñible!
 
 Downloading %s:
 == Descargando %s:
@@ -595,8 +595,8 @@ Downloading %s:
 Update failed! Check log…
 == Actualización errada! Comproba o rexistro…
 
-DDNet Client updated!
-== Cliente DDNet actualizado!
+Gloop Client updated!
+== Cliente Gloop actualizado!
 
 Update now
 == Actualizar agora
@@ -760,10 +760,10 @@ Map sound volume
 HUD
 == Aparencia
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
-DDNet Client needs to be restarted to complete update!
+Gloop Client needs to be restarted to complete update!
 == Utilizar o marcador DDRace
 
 Show score
@@ -844,8 +844,8 @@ Show other players' hook collision lines
 Show tiles layers from BG map
 == Mostrar capas de tiles do mapa de fondo
 
-DDNet %s is available:
-== DDNet %s está dispoñible:
+Gloop %s is available:
+== Gloop %s está dispoñible:
 
 Updating…
 == Actualizando…
@@ -1539,7 +1539,7 @@ Error saving settings
 No demo with this filename exists
 == 
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
 == 
 
 Loading demo file from storage

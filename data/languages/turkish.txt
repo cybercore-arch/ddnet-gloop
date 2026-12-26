@@ -514,8 +514,8 @@ Browser
 Ghost
 == Hayalet
 
-Loading DDNet Client
-== DDNet İstemcisi Yükleniyor
+Loading Gloop Client
+== Gloop İstemcisi Yükleniyor
 
 Reconnect in %d sec
 == %d saniye içinde yeniden bağlanılacak
@@ -538,8 +538,8 @@ Disconnect Dummy
 Are you sure that you want to disconnect your dummy?
 == Dummy'nin bağlantısını koparmak istediğinizden emin misiniz?
 
-Welcome to DDNet
-== DDNet'e hoş geldiniz
+Welcome to Gloop
+== Gloop'e hoş geldiniz
 
 DDraceNetwork is a cooperative online game where the goal is for you and your group of tees to reach the finish line of the map. As a newcomer you should start on Novice servers, which host the easiest maps. Consider the ping to choose a server close to you.
 == DDRaceNetwork bitiş çizgisine en kısa sürede ulaşmayı amaçlayan oyunculardan oluşan, çevrim içi bir takım oyunudur. Çaylak olarak ilk önce kolay haritalardan yani Novice sunuculardan oynamaya başlamanı öneririz. Size uygun sunucuyu seçerken pinginizi dikkate alın.
@@ -556,8 +556,8 @@ Please enter your nickname below.
 Video name:
 == Video ismi:
 
-Show DDNet map finishes in server browser
-== Tamamlanan DDNet haritalarını sunucu listesinde göster
+Show Gloop map finishes in server browser
+== Tamamlanan Gloop haritalarını sunucu listesinde göster
 
 transmits your player name to info.ddnet.org
 == oyuncu adını info.ddnet.org ile paylaşır
@@ -586,8 +586,8 @@ Countries
 Types
 == Türler
 
-DDNet %s is out!
-== DDNet %s yayınlandı!
+Gloop %s is out!
+== Gloop %s yayınlandı!
 
 Downloading %s:
 == İndiriliyor %s:
@@ -595,8 +595,8 @@ Downloading %s:
 Update failed! Check log…
 == Güncelleme başarısız oldu! Günlük dosyasını kontrol edin…
 
-DDNet Client updated!
-== DDNet İstemcisi güncellendi!
+Gloop Client updated!
+== Gloop İstemcisi güncellendi!
 
 Update now
 == Güncelle
@@ -763,10 +763,10 @@ Map sound volume
 HUD
 == Arayüz
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
-DDNet Client needs to be restarted to complete update!
+Gloop Client needs to be restarted to complete update!
 == Güncellemenin tamamlanabilmesi için oyunun yeniden başlatılması lazım!
 
 Show score
@@ -853,8 +853,8 @@ Show other players' hook collision lines
 Show tiles layers from BG map
 == Yapı katmanlarını göster
 
-DDNet %s is available:
-== DDNet %s yayınlandı:
+Gloop %s is available:
+== Gloop %s yayınlandı:
 
 Updating…
 == Güncelleniyor…
@@ -1975,7 +1975,7 @@ Active: Fire
 Active: Hook
 == Aktif: Kanca
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
 == "%s" pnglite ile uyumlu değil ve eski DDnet versiyonları tarafından yüklenemiyor:
 
 [Spectating Camera Mode Icon]

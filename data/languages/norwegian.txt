@@ -517,8 +517,8 @@ Browser
 Ghost
 == Skygge
 
-Loading DDNet Client
-== Laster DDNet-klient
+Loading Gloop Client
+== Laster Gloop-klient
 
 Reconnect in %d sec
 == Koble til igjen om %d sek
@@ -541,8 +541,8 @@ Disconnect Dummy
 Are you sure that you want to disconnect your dummy?
 == Er du sikker på at du vil koble fra dummyen din?
 
-Welcome to DDNet
-== Velkommen til DDNet
+Welcome to Gloop
+== Velkommen til Gloop
 
 DDraceNetwork is a cooperative online game where the goal is for you and your group of tees to reach the finish line of the map. As a newcomer you should start on Novice servers, which host the easiest maps. Consider the ping to choose a server close to you.
 == DDraceNetwork er et kooperativt onlinespill der målet er at du og gruppen din skal nå banens målstrek. Som nybegynner anbefales det at du starter på Novice-serverne, som har de letteste banene. Se på serverens ping for å finne en som er nærme deg.
@@ -556,8 +556,8 @@ Please enter your nickname below.
 Video name:
 == Navn på video:
 
-Show DDNet map finishes in server browser
-== Vis fullførte DDNet-baner i serverlisten
+Show Gloop map finishes in server browser
+== Vis fullførte Gloop-baner i serverlisten
 
 transmits your player name to info.ddnet.org
 == sender spillnavnet ditt til info.ddnet.org
@@ -583,8 +583,8 @@ Countries
 Types
 == Typer
 
-DDNet %s is out!
-== DDNet %s er ute!
+Gloop %s is out!
+== Gloop %s er ute!
 
 Downloading %s:
 == Laster ned %s:
@@ -592,8 +592,8 @@ Downloading %s:
 Update failed! Check log…
 == Oppdatering mislyktes! Sjekk logg…
 
-DDNet Client updated!
-== DDNet-klient oppdatert!
+Gloop Client updated!
+== Gloop-klient oppdatert!
 
 Update now
 == Oppdater nå
@@ -760,11 +760,11 @@ Map sound volume
 HUD
 == HUD
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
-DDNet Client needs to be restarted to complete update!
-== DDNet-klienten må restartes for å fullføre oppdatering!
+Gloop Client needs to be restarted to complete update!
+== Gloop-klienten må restartes for å fullføre oppdatering!
 
 Show score
 == Vis poeng
@@ -847,8 +847,8 @@ Show other players' hook collision lines
 Show tiles layers from BG map
 == Vis tile-lag fra BG-bane
 
-DDNet %s is available:
-== DDNet %s er tilgjengelig:
+Gloop %s is available:
+== Gloop %s er tilgjengelig:
 
 Updating…
 == Oppdaterer…
@@ -1107,7 +1107,7 @@ No demo with this filename exists
 The width of texture %s is not divisible by %d, or the height is not divisible by %d, which might cause visual bugs.
 == 
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
 == 
 
 The format of texture %s is not RGBA which will cause visual bugs.

@@ -78,7 +78,7 @@ void CMenus::RenderSettingsCredits(CUIRect MainView)
 	};
 
 	static char s_StaffLinkId;
-	RenderCreditsLink(&s_StaffLinkId, "DDNet is run by the ", "DDNet staff", ".", "https://ddnet.org/staff");
+	RenderCreditsLink(&s_StaffLinkId, "Gloop is a modified version of DDNet, run by the ", "DDNet staff", ".", "https://ddnet.org/staff");
 	static char s_MapsLinkId;
 	RenderCreditsLink(&s_MapsLinkId, "", "Great maps", " and many ideas from the community.", "https://ddnet.org/releases/");
 

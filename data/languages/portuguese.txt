@@ -523,8 +523,8 @@ Show kill messages
 Show ghost
 == Mostrar fantasma
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
 No updates available
 == Sem atualizações disponíveis
@@ -550,8 +550,8 @@ Deaths
 Enable game sounds
 == Ativar os sons do jogo
 
-DDNet Client needs to be restarted to complete update!
-== O cliente DDNet precisa de ser reiniciado para completar a atualização!
+Gloop Client needs to be restarted to complete update!
+== O cliente Gloop precisa de ser reiniciado para completar a atualização!
 
 Show others
 == Mostrar outros
@@ -604,8 +604,8 @@ Automatically take statboard screenshot
 System message
 == Mensagem do sistema
 
-DDNet %s is available:
-== DDNet %s está disponível:
+Gloop %s is available:
+== Gloop %s está disponível:
 
 Updating…
 == A atualizar…
@@ -622,8 +622,8 @@ New random timeout code
 Suicides
 == Suicídios
 
-Loading DDNet Client
-== A carregar o cliente DDNet
+Loading Gloop Client
+== A carregar o cliente Gloop
 
 Default zoom
 == Zoom predefinido
@@ -670,8 +670,8 @@ Enable highlighted chat sound
 AntiPing: predict weapons
 == AntiPing: prever as armas
 
-DDNet Client updated!
-== Cliente DDNet atualizado!
+Gloop Client updated!
+== Cliente Gloop atualizado!
 
 Highlighted message
 == Mensagem em destaque
@@ -697,8 +697,8 @@ Disconnect Dummy
 Are you sure that you want to disconnect your dummy?
 == Tens a certeza que queres desconectar o teu dummy?
 
-Welcome to DDNet
-== Bem-vindo ao DDNet
+Welcome to Gloop
+== Bem-vindo ao Gloop
 
 It's recommended that you check the settings to adjust them to your liking before joining a server.
 == É recomendado que verifiques as definições para ajustá-las a teu gosto antes de te juntares a um servidor.
@@ -894,8 +894,8 @@ Replay feature is disabled!
 The width of texture %s is not divisible by %d, or the height is not divisible by %d, which might cause visual bugs.
 == A largura da textura %s não é divisível por %d, ou a altura não é divisível por %d, o que pode causar bugs visuais.
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
-== "%s" não é compatível com pnglite e não pode ser carregado por versões antigas do DDNet:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
+== "%s" não é compatível com pnglite e não pode ser carregado por versões antigas do Gloop:
 
 The format of texture %s is not RGBA which will cause visual bugs.
 == O formato da textura %s não é RGBA, o que causará bugs visuais.
@@ -1076,8 +1076,8 @@ Join Tutorial Server
 Skip Tutorial
 == Pular o Tutorial
 
-Show DDNet map finishes in server browser
-== Mostrar as conclusões dos mapas DDNet no navegador de servidores
+Show Gloop map finishes in server browser
+== Mostrar as conclusões dos mapas Gloop no navegador de servidores
 
 Unable to save the skin
 == Não foi possível guardar a skin
@@ -1887,8 +1887,8 @@ Run server
 Play
 == Jogar
 
-DDNet %s is out!
-== DDNet %s está disponível!
+Gloop %s is out!
+== Gloop %s está disponível!
 
 Downloading %s:
 == A transferir %s:

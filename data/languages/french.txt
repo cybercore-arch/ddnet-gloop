@@ -496,8 +496,8 @@ Name plates size
 Enable game sounds
 == Activer les sons du jeu
 
-DDNet Client needs to be restarted to complete update!
-== Le client DDNet a besoin d'être redémarré pour finir la MAJ !
+Gloop Client needs to be restarted to complete update!
+== Le client Gloop a besoin d'être redémarré pour finir la MAJ !
 
 Toggle dummy
 == Basculer vers le dummy
@@ -541,8 +541,8 @@ Enable team chat sound
 Browser
 == Navigateur
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
 Show all
 == Montrer tout le monde
@@ -550,8 +550,8 @@ Show all
 Vanilla skins only
 == Skins par défaut
 
-DDNet %s is out!
-== DDNet %s est disponible!
+Gloop %s is out!
+== Gloop %s est disponible!
 
 Show ghost
 == Afficher le fantôme
@@ -592,8 +592,8 @@ Enable server message sound
 Enable gun sound
 == Activer le son du pistolet
 
-Welcome to DDNet
-== Bienvenue sur DDNet
+Welcome to Gloop
+== Bienvenue sur Gloop
 
 Max CSVs
 == CSV maximum
@@ -619,8 +619,8 @@ Game paused
 Team message
 == Message d'équipe
 
-DDNet Client updated!
-== Le client DDNet est à jour!
+Gloop Client updated!
+== Le client Gloop est à jour!
 
 Show entities
 == Afficher les entités
@@ -745,8 +745,8 @@ Net
 Show HUD
 == Afficher l'interface
 
-DDNet %s is available:
-== DDNet %s est disponible:
+Gloop %s is available:
+== Gloop %s est disponible:
 
 Search
 == Chercher
@@ -793,8 +793,8 @@ FPM
 Enable replays
 == Activer les replays
 
-Loading DDNet Client
-== Chargement du client DDNet
+Loading Gloop Client
+== Chargement du client Gloop
 
 Zoom in
 == Zoomer
@@ -895,8 +895,8 @@ It's recommended that you check the settings to adjust them to your liking befor
 Please enter your nickname below.
 == Veuillez entrer votre pseudonyme ci-dessous.
 
-Show DDNet map finishes in server browser
-== Afficher les cartes de DDNet terminées dans le navigateur
+Show Gloop map finishes in server browser
+== Afficher les cartes de Gloop terminées dans le navigateur
 
 transmits your player name to info.ddnet.org
 == transmet votre pseudonyme à info.ddnet.org
@@ -1995,7 +1995,7 @@ Press Ctrl+Shift+G to disable debug graphs.
 No demo with this filename exists
 == 
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
 == 
 
 Team save in progress. You'll be able to load with '/load %s'

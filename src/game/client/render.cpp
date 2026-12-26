@@ -287,7 +287,7 @@ void CRenderTools::RenderJellyDisc(vec2 Center, float Radius, ColorRGBA Color) c
 	Graphics()->QuadsEnd();
 }
 
-void CRenderTools::RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float Bend, float Stretch, ColorRGBA Color, float Alpha) const
+void CRenderTools::RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float Bend, float Stretch, ColorRGBA Color, float Alpha, float Scale) const
 {
 	// длина и толщина у основания, в середине и на конце
 	float Length, Root, Middle, End;
@@ -300,6 +300,11 @@ void CRenderTools::RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float B
 	case WEAPON_LASER: Length = 56.0f, Root = 7.0f, Middle = 4.0f, End = 3.0f; break;
 	default: Length = 76.0f, Root = 8.0f, Middle = 9.0f, End = 0.5f; break; // ниндзя-клинок
 	}
+
+	Length *= Scale;
+	Root *= Scale;
+	Middle *= Scale;
+	End *= Scale;
 
 	constexpr int SEGMENTS = 10;
 	vec2 aPoints[SEGMENTS + 1];
@@ -323,7 +328,7 @@ void CRenderTools::RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float B
 	// два прохода: сначала тёмная кромка пошире, потом заливка
 	for(int Pass = 0; Pass < 2; Pass++)
 	{
-		const float Grow = Pass == 0 ? 2.2f : 0.0f;
+		const float Grow = Pass == 0 ? 2.2f * Scale : 0.0f;
 		const ColorRGBA Paint = Pass == 0 ? Edge : Fill;
 		Graphics()->TextureClear();
 		Graphics()->QuadsBegin();
@@ -343,16 +348,16 @@ void CRenderTools::RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float B
 		{
 			// тяжёлый комок поперёк стебля
 			for(int i = -1; i <= 1; i++)
-				RenderJellyDisc(Tip + Side * (i * 9.0f), 11.0f + Grow, Paint);
+				RenderJellyDisc(Tip + Side * (i * 9.0f * Scale), 11.0f * Scale + Grow, Paint);
 		}
 		else if(Weapon == WEAPON_SHOTGUN)
 		{
-			RenderJellyDisc(Tip + Side * 6.0f, 7.0f + Grow, Paint);
-			RenderJellyDisc(Tip - Side * 6.0f, 7.0f + Grow, Paint);
+			RenderJellyDisc(Tip + Side * (6.0f * Scale), 7.0f * Scale + Grow, Paint);
+			RenderJellyDisc(Tip - Side * (6.0f * Scale), 7.0f * Scale + Grow, Paint);
 		}
 		else if(Weapon == WEAPON_GRENADE)
 		{
-			RenderJellyDisc(Tip, 14.0f + Grow, Paint);
+			RenderJellyDisc(Tip, 14.0f * Scale + Grow, Paint);
 		}
 		else if(Weapon == WEAPON_GUN || Weapon == WEAPON_LASER)
 		{
@@ -362,21 +367,21 @@ void CRenderTools::RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float B
 
 	if(Weapon == WEAPON_GUN)
 	{
-		RenderJellyDisc(Tip + Forward * 2.0f, 3.0f, Hole);
+		RenderJellyDisc(Tip + Forward * (2.0f * Scale), 3.0f * Scale, Hole);
 	}
 	else if(Weapon == WEAPON_SHOTGUN)
 	{
-		RenderJellyDisc(Tip + Side * 6.0f + Forward * 2.0f, 3.0f, Hole);
-		RenderJellyDisc(Tip - Side * 6.0f + Forward * 2.0f, 3.0f, Hole);
+		RenderJellyDisc(Tip + (Side * 6.0f + Forward * 2.0f) * Scale, 3.0f * Scale, Hole);
+		RenderJellyDisc(Tip + (Forward * 2.0f - Side * 6.0f) * Scale, 3.0f * Scale, Hole);
 	}
 	else if(Weapon == WEAPON_GRENADE)
 	{
-		RenderJellyDisc(Tip + Forward * 5.0f, 7.0f, Hole);
+		RenderJellyDisc(Tip + Forward * (5.0f * Scale), 7.0f * Scale, Hole);
 	}
 	else if(Weapon == WEAPON_LASER)
 	{
-		RenderJellyDisc(Tip, 6.0f, ColorRGBA(0.6f, 0.95f, 1.0f, 0.55f * Alpha));
-		RenderJellyDisc(Tip, 3.0f, ColorRGBA(1.0f, 1.0f, 1.0f, Alpha));
+		RenderJellyDisc(Tip, 6.0f * Scale, ColorRGBA(0.6f, 0.95f, 1.0f, 0.55f * Alpha));
+		RenderJellyDisc(Tip, 3.0f * Scale, ColorRGBA(1.0f, 1.0f, 1.0f, Alpha));
 	}
 }
 

@@ -517,8 +517,8 @@ Browser
 Ghost
 == Duch
 
-Loading DDNet Client
-== Načítání DDNet Klienta
+Loading Gloop Client
+== Načítání Gloop Klienta
 
 Reconnect in %d sec
 == Opětovné připojení za %d sek
@@ -541,8 +541,8 @@ Disconnect Dummy
 Are you sure that you want to disconnect your dummy?
 == Opravdu chcete odpojit svého dummyho?
 
-Welcome to DDNet
-== Vítejte na DDNetu
+Welcome to Gloop
+== Vítejte na Gloopu
 
 DDraceNetwork is a cooperative online game where the goal is for you and your group of tees to reach the finish line of the map. As a newcomer you should start on Novice servers, which host the easiest maps. Consider the ping to choose a server close to you.
 == DDraceNetwork je kooperativní online hra, kde je cílem pro vás a vaši skupinu dosáhnout cílové čáry mapy. Jako nováček byste měli začít na začínajících serverech, které hostují nejjednodušší mapy. Zvažte ping a vyberte si server, který je vám nejblíž.
@@ -553,8 +553,8 @@ It's recommended that you check the settings to adjust them to your liking befor
 Video name:
 == Název videa:
 
-Show DDNet map finishes in server browser
-== Zobrazit dokončení DDNet map v prohlížeči serveru
+Show Gloop map finishes in server browser
+== Zobrazit dokončení Gloop map v prohlížeči serveru
 
 Search
 == Hledat
@@ -577,14 +577,14 @@ Countries
 Types
 == Módy
 
-DDNet %s is out!
-== DDNet %s je venku!
+Gloop %s is out!
+== Gloop %s je venku!
 
 Downloading %s:
 == Stahování %s:
 
-DDNet Client updated!
-== DDNet Klient aktualizován!
+Gloop Client updated!
+== Gloop Klient aktualizován!
 
 Update now
 == Aktualizovat nyní
@@ -751,11 +751,11 @@ Map sound volume
 HUD
 == HUD
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
-DDNet Client needs to be restarted to complete update!
-== K dokončení aktualizace je nutné restartovat klienta DDNet!
+Gloop Client needs to be restarted to complete update!
+== K dokončení aktualizace je nutné restartovat klienta Gloop!
 
 Show score
 == Zobrazit skóre
@@ -838,8 +838,8 @@ Show other players' hook collision lines
 Show tiles layers from BG map
 == Zobrazit vrstvy dlaždic z mapy BG
 
-DDNet %s is available:
-== DDNet %s je k dispozici:
+Gloop %s is available:
+== Gloop %s je k dispozici:
 
 Updating…
 == Aktualizace…
@@ -1882,8 +1882,8 @@ Out of VRAM. Try setting 'cl_skins_loaded_max' to a lower value or remove custom
 No demo with this filename exists
 == Neexistuje žádný záznam s tímto názvem
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
-== "%s" není kompatibilní s pnglite a nelze jej načíst starými DDNet verzemi:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
+== "%s" není kompatibilní s pnglite a nelze jej načíst starými Gloop verzemi:
 
 Some fonts could not be loaded. Check the local console for details.
 == Některá písma nemohla být načtena. Podrobnosti najdete v místní konzole.

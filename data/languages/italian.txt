@@ -490,8 +490,8 @@ LAN
 Name plates size
 == Dimensione nomi
 
-DDNet %s is out!
-== È uscito DDNet %s!
+Gloop %s is out!
+== È uscito Gloop %s!
 
 Disconnect Dummy
 == Disconnetti il dummy
@@ -547,8 +547,8 @@ Browser
 Ghost
 == Ghost
 
-Loading DDNet Client
-== Caricando Client DDNet
+Loading Gloop Client
+== Caricando Client Gloop
 
 Reconnect in %d sec
 == Riconnettiti in %d secondi
@@ -565,8 +565,8 @@ File already exists, do you want to overwrite it?
 Are you sure that you want to disconnect?
 == Sei sicuro di volerti disconnettere?
 
-Welcome to DDNet
-== Benvenuto in DDNet
+Welcome to Gloop
+== Benvenuto in Gloop
 
 DDraceNetwork is a cooperative online game where the goal is for you and your group of tees to reach the finish line of the map. As a newcomer you should start on Novice servers, which host the easiest maps. Consider the ping to choose a server close to you.
 == DDraceNetwork è un gioco online cooperativo dove l'obbiettivo è per te ed il tuo gruppo di tee di raggiungere la linea del traguardo della mappa. Da nuovo arrivato dovresti iniziare sui server Novice, dove sono ospitate le mappe più facili. Considera il ping per scegliere un server vicino a te.
@@ -595,8 +595,8 @@ Speed
 Video name:
 == Nome del video:
 
-Show DDNet map finishes in server browser
-== Mostra le mappe finite in DDNet nel tuo browser dei server
+Show Gloop map finishes in server browser
+== Mostra le mappe finite in Gloop nel tuo browser dei server
 
 transmits your player name to info.ddnet.org
 == Trasmette il tuo nome da giocatore a info.ddnet.org
@@ -808,14 +808,14 @@ Background music volume
 HUD
 == Interf. utente
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
 Assets
 == Asset
 
-DDNet Client needs to be restarted to complete update!
-== Il Client DDNet deve essere riavviato per completare l'aggiornamento!
+Gloop Client needs to be restarted to complete update!
+== Il Client Gloop deve essere riavviato per completare l'aggiornamento!
 
 Show score
 == Mostra punteggio/tempo
@@ -904,8 +904,8 @@ Use current map as background
 Show tiles layers from BG map
 == Mostra i layer dei tile dalla mappa in sfondo
 
-DDNet %s is available:
-== DDNet %s è disponibile:
+Gloop %s is available:
+== Gloop %s è disponibile:
 
 Update now
 == Aggiorna ora
@@ -913,8 +913,8 @@ Update now
 Updating…
 == Aggiornamento in corso…
 
-DDNet Client updated!
-== Client DDNet aggiornato!
+Gloop Client updated!
+== Client Gloop aggiornato!
 
 No updates available
 == Non ci sono aggiornamenti disponibili
@@ -1357,7 +1357,7 @@ No demo with this filename exists
 The width of texture %s is not divisible by %d, or the height is not divisible by %d, which might cause visual bugs.
 == 
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
 == 
 
 The format of texture %s is not RGBA which will cause visual bugs.

@@ -610,8 +610,8 @@ Map sound volume
 No updates available
 == Brak dostępnych aktualizacji
 
-DDNet %s is available:
-== Dostępna jest nowa wersja DDNet %s:
+Gloop %s is available:
+== Dostępna jest nowa wersja Gloop %s:
 
 Update now
 == Aktualizuj
@@ -619,14 +619,14 @@ Update now
 Updating…
 == Aktualizuje…
 
-DDNet Client updated!
-== DDNet został zaktualizowany!
+Gloop Client updated!
+== Gloop został zaktualizowany!
 
 Check now
 == Sprawdź
 
-DDNet Client needs to be restarted to complete update!
-== DDNet wymaga ponownego uruchomienia, aby zakończyć aktualizację!
+Gloop Client needs to be restarted to complete update!
+== Gloop wymaga ponownego uruchomienia, aby zakończyć aktualizację!
 
 Connect Dummy
 == Przyślij kukłę
@@ -682,8 +682,8 @@ Pause
 1 new mention
 == Wspomniano o tobie 1 raz
 
-Welcome to DDNet
-== Witaj w DDNet
+Welcome to Gloop
+== Witaj w Gloop
 
 New random timeout code
 == Nowy losowy kod rozłączenia
@@ -691,8 +691,8 @@ New random timeout code
 Enable long pain sound (used when shooting in freeze)
 == Włącz dźwięk długiego jęku (używany, gdy strzelasz we freezie)
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
 Show HUD
 == Pokazuj HUD
@@ -709,8 +709,8 @@ Suicides
 Show clan above name plates
 == Pokazuj klan nad nazwą gracza
 
-Loading DDNet Client
-== Ładowanie klienta DDNet
+Loading Gloop Client
+== Ładowanie klienta Gloop
 
 HUD
 == HUD
@@ -850,8 +850,8 @@ Length
 Are you sure that you want to disconnect your dummy?
 == Czy jesteś pewien, że chcesz odesłać kukłę?
 
-DDNet %s is out!
-== DDNet %s już jest!
+Gloop %s is out!
+== Gloop %s już jest!
 
 Converse
 == Czat prywatny
@@ -892,8 +892,8 @@ It's recommended that you check the settings to adjust them to your liking befor
 Please enter your nickname below.
 == Proszę wpisać swój nick poniżej.
 
-Show DDNet map finishes in server browser
-== Pokazuj ukończone mapy DDNet w wyszukiwarce
+Show Gloop map finishes in server browser
+== Pokazuj ukończone mapy Gloop w wyszukiwarce
 
 transmits your player name to info.ddnet.org
 == przesyła twój nick do info.ddnet.org
@@ -1871,8 +1871,8 @@ Moved ingame
 https://wiki.ddnet.org/wiki/Mapping
 == https://wiki.ddnet.org/wiki/Mapping
 
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
-== "%s" nie jest kompatybilny z pnglite i nie może być załadowany przez starsze wersje DDNet:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
+== "%s" nie jest kompatybilny z pnglite i nie może być załadowany przez starsze wersje Gloop:
 
 Some fonts could not be loaded. Check the local console for details.
 == Nie można załadować niektórych czcionek. Sprawdź konsolę, aby uzyskać szczegóły.

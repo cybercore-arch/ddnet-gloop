@@ -18,7 +18,7 @@
 
 void CGameContext::ConInfo(IConsole::IResult *pResult, void *pUserData)
 {
-	log_info("chatresp", "DDraceNetwork Mod. Version: " GAME_VERSION);
+	log_info("chatresp", "Gloop, a modified version of DDNet " GAME_RELEASE_VERSION);
 	if(GIT_SHORTREV_HASH)
 	{
 		char aBuf[64];

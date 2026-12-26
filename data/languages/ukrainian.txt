@@ -1,5 +1,5 @@
-"%s" is not compatible with pnglite and cannot be loaded by old DDNet versions:
-== "%s" не сумісний з pnglite і не може бути завантажений на старих версіях DDNet:
+"%s" is not compatible with pnglite and cannot be loaded by old Gloop versions:
+== "%s" не сумісний з pnglite і не може бути завантажений на старих версіях Gloop:
 
 %.2f KiB
 == %.2f КіБ
@@ -461,20 +461,20 @@ Cut length
 Date
 == Дата
 
-DDNet
-== DDNet
+Gloop
+== Gloop
 
-DDNet %s is available:
-== Доступний DDNet %s:
+Gloop %s is available:
+== Доступний Gloop %s:
 
-DDNet %s is out!
-== Вийшов DDNet %s!
+Gloop %s is out!
+== Вийшов Gloop %s!
 
-DDNet Client needs to be restarted to complete update!
-== Потрібно перезапустити клієнт DDNet для завершення оновлення!
+Gloop Client needs to be restarted to complete update!
+== Потрібно перезапустити клієнт Gloop для завершення оновлення!
 
-DDNet Client updated!
-== Клієнт DDNet оновлено!
+Gloop Client updated!
+== Клієнт Gloop оновлено!
 
 DDRace HUD
 == HUD DDRace
@@ -1012,8 +1012,8 @@ Loading assets
 Loading commands…
 == Завантаження команд…
 
-Loading DDNet Client
-== Завантаження клієнта DDNet
+Loading Gloop Client
+== Завантаження клієнта Gloop
 
 Loading demo file from storage
 == Завантаження демо-файлу зі сховища
@@ -1548,8 +1548,8 @@ Show client IDs (scoreboard, chat, spectator)
 Show client IDs in name plates
 == Показувати ID клієнта в ніках
 
-Show DDNet map finishes in server browser
-== Показувати пройдені мапи DDNet у браузері серверів
+Show Gloop map finishes in server browser
+== Показувати пройдені мапи Gloop у браузері серверів
 
 Show DDRace HUD
 == Показувати HUD DDRace
@@ -1961,8 +1961,8 @@ Weapons
 Website
 == Вебсайт
 
-Welcome to DDNet
-== Ласкаво просимо до DDNet
+Welcome to Gloop
+== Ласкаво просимо до Gloop
 
 When you cross the start line, show a ghost tee replicating the movements of your best time
 == Коли ви перетинаєте лінію старту, показувати привида, який повторює рухи вашого найкращого забігу
@@ -2517,10 +2517,10 @@ Preview visibilities
 == Передперегляд видимостей
 
 You can manage your touch controls settings on this page. Only changes that are saved will be available after restarting the client. You can share your touch controls with others by exporting them to the clipboard.\n\nYou can find more detailed information about the touch controls on the DDNet Wiki.
-== На цій сторінці ви можете керувати налаштуваннями сенсорного керування. Після перезапуску клієнта будуть доступні лише збережені зміни. Ви можете ділитися своїми налаштуваннями сенсорного керування з іншими, експортувавши їх до буферу обміну.\n\nВи можете знайти детальнішу інформацію про сенсорне керування на вікі DDNet.
+== На цій сторінці ви можете керувати налаштуваннями сенсорного керування. Після перезапуску клієнта будуть доступні лише збережені зміни. Ви можете ділитися своїми налаштуваннями сенсорного керування з іншими, експортувавши їх до буферу обміну.\n\nВи можете знайти детальнішу інформацію про сенсорне керування на вікі Gloop.
 
 Open DDNet Wiki
-== Відкрити вікі DDNet
+== Відкрити вікі Gloop
 
 Buttons with this behavior execute console commands like regular key binds.
 == Кнопки з цією поведінкою виконують консольні команди, як звичайні прив'язки.
