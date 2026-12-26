@@ -393,6 +393,31 @@ void CRenderTools::RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float B
 	}
 }
 
+void CRenderTools::RenderJellyShine(const CTeeRenderInfo *pInfo, vec2 Pos, float Alpha) const
+{
+	const float Unit = pInfo->m_Size / 64.0f;
+	const float Radius = 25.0f * Unit * std::sqrt(pInfo->m_JellyMass);
+	const float ScaleY = 1.0f - pInfo->m_JellySquash;
+	const float ScaleX = 1.0f / ScaleY;
+	const vec2 Center(Pos.x, Pos.y + 14.0f * Unit - Radius * ScaleY);
+	// у стены блик не должен вылезать за плоский бок
+	const float ShineX = std::max(-0.36f * Radius * ScaleX, -0.6f * pInfo->m_JellyLimitLeft * Unit);
+	const vec2 Shine = Center + vec2(ShineX, -0.42f * Radius * ScaleY);
+	Graphics()->TextureClear();
+	Graphics()->QuadsBegin();
+	Graphics()->SetColor(1.0f, 1.0f, 1.0f, 0.45f * Alpha);
+	for(int i = 0; i < 12; i++)
+	{
+		const vec2 A = direction(2.0f * pi * i / 12);
+		const vec2 B = direction(2.0f * pi * (i + 1) / 12);
+		const vec2 PointA = Shine + vec2(A.x * Radius * 0.24f, A.y * Radius * 0.16f);
+		const vec2 PointB = Shine + vec2(B.x * Radius * 0.24f, B.y * Radius * 0.16f);
+		IGraphics::CFreeformItem Item(Shine, PointA, PointB, PointB);
+		Graphics()->QuadsDrawFreeform(&Item, 1);
+	}
+	Graphics()->QuadsEnd();
+}
+
 void CRenderTools::RenderJelly(const CTeeRenderInfo *pInfo, vec2 Pos, float Alpha) const
 {
 	constexpr int NUM_POINTS = 28;
@@ -442,19 +467,9 @@ void CRenderTools::RenderJelly(const CTeeRenderInfo *pInfo, vec2 Pos, float Alph
 		IGraphics::CFreeformItem Item(aInner[i], aOuter[i], aInner[Next], aOuter[Next]);
 		Graphics()->QuadsDrawFreeform(&Item, 1);
 	}
-	// блик
-	Graphics()->SetColor(1.0f, 1.0f, 1.0f, 0.45f * Alpha);
-	const vec2 Shine = Center + vec2(-0.36f * Radius * ScaleX, -0.42f * Radius * ScaleY);
-	for(int i = 0; i < 12; i++)
-	{
-		const vec2 A = direction(2.0f * pi * i / 12);
-		const vec2 B = direction(2.0f * pi * (i + 1) / 12);
-		const vec2 PointA = Shine + vec2(A.x * Radius * 0.24f, A.y * Radius * 0.16f);
-		const vec2 PointB = Shine + vec2(B.x * Radius * 0.24f, B.y * Radius * 0.16f);
-		IGraphics::CFreeformItem Item(Shine, PointA, PointB, PointB);
-		Graphics()->QuadsDrawFreeform(&Item, 1);
-	}
 	Graphics()->QuadsEnd();
+	if(!pInfo->m_JellyNoShine)
+		RenderJellyShine(pInfo, Pos, Alpha);
 }
 
 void CRenderTools::RenderIdleTeeAtCenter(const CTeeRenderInfo *pInfo, vec2 Center, int Emote, vec2 Dir, float Alpha) const

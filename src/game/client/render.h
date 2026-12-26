@@ -89,6 +89,7 @@ public:
 		m_JellyPull = vec2(0.0f, 0.0f);
 		m_JellyLimitLeft = 1000.0f;
 		m_JellyLimitRight = 1000.0f;
+		m_JellyNoShine = false;
 
 		for(auto &Sixup : m_aSixup)
 			Sixup.Reset();
@@ -148,6 +149,7 @@ public:
 	vec2 m_JellyPull; // направление к зацепу или ноль
 	float m_JellyLimitLeft; // расстояние от центра до стены
 	float m_JellyLimitRight;
+	bool m_JellyNoShine; // блик нарисуют позже, поверх отростка
 
 	bool Valid() const
 	{
@@ -258,6 +260,7 @@ public:
 	// Gloop
 	static ColorRGBA JellyColor(const CTeeRenderInfo *pInfo);
 	void RenderJelly(const CTeeRenderInfo *pInfo, vec2 Pos, float Alpha) const;
+	void RenderJellyShine(const CTeeRenderInfo *pInfo, vec2 Pos, float Alpha) const;
 	void RenderJellyDisc(vec2 Center, float Radius, ColorRGBA Color) const;
 	// оружие-отросток: растёт из Base под углом Angle, Bend изгибает кончик
 	void RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float Bend, float Stretch, ColorRGBA Color, float Alpha, float Scale = 1.0f, int Pass = -1) const;

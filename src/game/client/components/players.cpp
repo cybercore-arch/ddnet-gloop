@@ -785,9 +785,9 @@ void CPlayers::RenderPlayer(
 		float Stretch = 1.0f;
 		if(CurrentWeapon == WEAPON_HAMMER || CurrentWeapon == WEAPON_NINJA)
 		{
-			// в покое замахнут, при ударе проносится вперёд
-			const float Swing = std::clamp(LastAttackTime * 4.0f, 0.0f, 1.0f);
-			Aim += Side * (Swing < 1.0f ? -1.5f + 2.7f * Swing : -0.55f);
+			// как в DDNet: за мышкой не следит, держится над собой и бьёт по дуге
+			const float SwingAngle = State.GetAttach()->m_Angle * pi * 2.0f;
+			Aim = -pi / 2.0f + Side * SwingAngle;
 		}
 		else if(AttackTicksPassed >= 0.0f && AttackTicksPassed < 8.0f)
 		{
@@ -854,10 +854,12 @@ void CPlayers::RenderPlayer(
 		RenderTools()->RenderTee(&State, &RenderInfo, Player.m_Emote, Direction, ShadowPosition, g_Config.m_ClUnpredictedShadowAlpha / 100.f); // render ghost
 	}
 
+	RenderInfo.m_JellyNoShine = HasArm;
 	RenderTools()->RenderTee(&State, &RenderInfo, Player.m_Emote, Direction, Position, Alpha);
 	if(HasArm)
 	{
 		RenderTools()->RenderJellyWeapon(ArmWeapon, ArmRoot, ArmAim, ArmBend, ArmStretch, CRenderTools::JellyColor(&RenderInfo), Alpha, 1.0f, 1);
+		RenderTools()->RenderJellyShine(&RenderInfo, Position, Alpha);
 		Graphics()->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
 	}
 
