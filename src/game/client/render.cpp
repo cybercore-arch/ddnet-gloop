@@ -287,18 +287,18 @@ void CRenderTools::RenderJellyDisc(vec2 Center, float Radius, ColorRGBA Color) c
 	Graphics()->QuadsEnd();
 }
 
-void CRenderTools::RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float Bend, float Stretch, ColorRGBA Color, float Alpha, float Scale) const
+void CRenderTools::RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float Bend, float Stretch, ColorRGBA Color, float Alpha, float Scale, int OnlyPass) const
 {
 	// длина и толщина у основания, в середине и на конце
 	float Length, Root, Middle, End;
 	switch(Weapon)
 	{
-	case WEAPON_HAMMER: Length = 44.0f, Root = 8.0f, Middle = 5.0f, End = 5.0f; break;
-	case WEAPON_GUN: Length = 38.0f, Root = 9.0f, Middle = 6.0f, End = 7.0f; break;
-	case WEAPON_SHOTGUN: Length = 44.0f, Root = 11.0f, Middle = 9.0f, End = 11.0f; break;
-	case WEAPON_GRENADE: Length = 42.0f, Root = 10.0f, Middle = 7.0f, End = 8.0f; break;
-	case WEAPON_LASER: Length = 56.0f, Root = 7.0f, Middle = 4.0f, End = 3.0f; break;
-	default: Length = 76.0f, Root = 8.0f, Middle = 9.0f, End = 0.5f; break; // ниндзя-клинок
+	case WEAPON_HAMMER: Length = 40.0f, Root = 16.0f, Middle = 6.0f, End = 7.0f; break;
+	case WEAPON_GUN: Length = 30.0f, Root = 17.0f, Middle = 7.0f, End = 8.0f; break;
+	case WEAPON_SHOTGUN: Length = 36.0f, Root = 18.0f, Middle = 9.0f, End = 10.0f; break;
+	case WEAPON_GRENADE: Length = 32.0f, Root = 18.0f, Middle = 8.0f, End = 10.0f; break;
+	case WEAPON_LASER: Length = 52.0f, Root = 15.0f, Middle = 4.0f, End = 3.0f; break;
+	default: Length = 76.0f, Root = 14.0f, Middle = 9.0f, End = 0.5f; break; // ниндзя-клинок
 	}
 
 	Length *= Scale;
@@ -313,7 +313,9 @@ void CRenderTools::RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float B
 	for(int i = 0; i <= SEGMENTS; i++)
 	{
 		const float t = i / (float)SEGMENTS;
-		aHalf[i] = t < 0.5f ? mix(Root, Middle, t * 2.0f) : mix(Middle, End, t * 2.0f - 1.0f);
+		// широкое основание плавно вытекает из тела
+		const float Flare = (1.0f - t) * (1.0f - t) * (1.0f - t);
+		aHalf[i] = mix(Middle, End, t) + (Root - Middle) * Flare;
 		if(i > 0)
 			aPoints[i] = aPoints[i - 1] + direction(Angle + Bend * t * t) * (Length * Stretch / SEGMENTS);
 	}
@@ -322,12 +324,15 @@ void CRenderTools::RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float B
 	const vec2 Side(-Forward.y, Forward.x);
 
 	const ColorRGBA Edge(Color.r * 0.55f, Color.g * 0.55f, Color.b * 0.55f, Alpha);
-	const ColorRGBA Fill(Color.r * 0.92f, Color.g * 0.92f, Color.b * 0.92f, Alpha);
+	const ColorRGBA Fill(Color.r, Color.g, Color.b, Alpha); // тот же цвет, что и тело
 	const ColorRGBA Hole(Color.r * 0.28f, Color.g * 0.28f, Color.b * 0.28f, Alpha);
 
-	// два прохода: сначала тёмная кромка пошире, потом заливка
+	// два прохода: тёмная кромка пошире и заливка. Кромка рисуется под телом,
+	// заливка поверх него, поэтому отросток и тело сливаются в одну форму
 	for(int Pass = 0; Pass < 2; Pass++)
 	{
+		if(OnlyPass >= 0 && Pass != OnlyPass)
+			continue;
 		const float Grow = Pass == 0 ? 2.2f * Scale : 0.0f;
 		const ColorRGBA Paint = Pass == 0 ? Edge : Fill;
 		Graphics()->TextureClear();
@@ -346,9 +351,9 @@ void CRenderTools::RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float B
 
 		if(Weapon == WEAPON_HAMMER)
 		{
-			// тяжёлый комок поперёк стебля
-			for(int i = -1; i <= 1; i++)
-				RenderJellyDisc(Tip + Side * (i * 9.0f * Scale), 11.0f * Scale + Grow, Paint);
+			// гладкая тяжёлая головка поперёк стебля
+			for(int i = -4; i <= 4; i++)
+				RenderJellyDisc(Tip + Side * (i * 2.5f * Scale), 11.0f * Scale + Grow, Paint);
 		}
 		else if(Weapon == WEAPON_SHOTGUN)
 		{
@@ -364,6 +369,9 @@ void CRenderTools::RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float B
 			RenderJellyDisc(Tip, End + Grow, Paint);
 		}
 	}
+
+	if(OnlyPass == 0)
+		return;
 
 	if(Weapon == WEAPON_GUN)
 	{
@@ -404,7 +412,14 @@ void CRenderTools::RenderJelly(const CTeeRenderInfo *pInfo, vec2 Pos, float Alph
 		float r = Radius * (1.0f + pInfo->m_JellyWobble * std::sin(3.0f * Angle + pInfo->m_JellyPhase));
 		float Stretch = std::max(dot(Dir, pInfo->m_JellyPull), 0.0f);
 		Stretch = Stretch * Stretch * Stretch * Stretch * 9.0f * Unit;
-		const vec2 Offset = vec2(Dir.x * r * ScaleX, Dir.y * r * ScaleY) + pInfo->m_JellyPull * Stretch;
+		vec2 Offset = vec2(Dir.x * r * ScaleX, Dir.y * r * ScaleY) + pInfo->m_JellyPull * Stretch;
+		// о стену желе расплющивается и раздаётся вверх
+		const float Limit = (Offset.x < 0.0f ? pInfo->m_JellyLimitLeft : pInfo->m_JellyLimitRight) * Unit;
+		if(absolute(Offset.x) > Limit)
+		{
+			Offset.y *= 1.0f + 0.25f * (1.0f - Limit / absolute(Offset.x));
+			Offset.x = Offset.x < 0.0f ? -Limit : Limit;
+		}
 		aOuter[i] = Center + Offset;
 		aInner[i] = Center + Offset * std::max(1.0f - 2.2f * Unit / Radius, 0.0f);
 	}

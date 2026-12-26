@@ -87,6 +87,8 @@ public:
 		m_JellyPhase = 0.0f;
 		m_JellyMass = 1.0f;
 		m_JellyPull = vec2(0.0f, 0.0f);
+		m_JellyLimitLeft = 1000.0f;
+		m_JellyLimitRight = 1000.0f;
 
 		for(auto &Sixup : m_aSixup)
 			Sixup.Reset();
@@ -144,6 +146,8 @@ public:
 	float m_JellyPhase;
 	float m_JellyMass; // доля массы в теле, остальное в крюке
 	vec2 m_JellyPull; // направление к зацепу или ноль
+	float m_JellyLimitLeft; // расстояние от центра до стены
+	float m_JellyLimitRight;
 
 	bool Valid() const
 	{
@@ -256,7 +260,7 @@ public:
 	void RenderJelly(const CTeeRenderInfo *pInfo, vec2 Pos, float Alpha) const;
 	void RenderJellyDisc(vec2 Center, float Radius, ColorRGBA Color) const;
 	// оружие-отросток: растёт из Base под углом Angle, Bend изгибает кончик
-	void RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float Bend, float Stretch, ColorRGBA Color, float Alpha, float Scale = 1.0f) const;
+	void RenderJellyWeapon(int Weapon, vec2 Base, float Angle, float Bend, float Stretch, ColorRGBA Color, float Alpha, float Scale = 1.0f, int Pass = -1) const;
 	// renders an idle tee so that it is visually centered at Center
 	void RenderIdleTeeAtCenter(const CTeeRenderInfo *pInfo, vec2 Center, int Emote = EMOTE_NORMAL, vec2 Dir = vec2(1.0f, 0.0f), float Alpha = 1.0f) const;
 

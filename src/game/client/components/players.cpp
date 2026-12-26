@@ -489,8 +489,8 @@ void CPlayers::UpdateJelly(int ClientId, vec2 Vel)
 	{
 		const float Kick = std::min(length(Change), 25.0f);
 		const bool Vertical = absolute(Change.y) > absolute(Change.x);
-		Jelly.m_SquashSpeed += (Vertical && Change.y < 0.0f ? 1.0f : -1.0f) * Kick * 0.22f;
-		Jelly.m_Wobble = std::min(Jelly.m_Wobble + Kick * 0.012f, 0.16f);
+		Jelly.m_SquashSpeed += (Vertical && Change.y < 0.0f ? 1.0f : -1.0f) * Kick * 0.32f;
+		Jelly.m_Wobble = std::min(Jelly.m_Wobble + Kick * 0.016f, 0.18f);
 	}
 
 	// мелкими шагами, чтобы пружина не разлеталась при низком FPS
@@ -773,6 +773,10 @@ void CPlayers::RenderPlayer(
 		GameClient()->m_Effects.SkidTrail(Position, Vel, Player.m_Direction, Alpha, Volume);
 
 	// Gloop: вместо оружия желейный отросток
+	bool HasArm = false;
+	int ArmWeapon = 0;
+	vec2 ArmRoot(0.0f, 0.0f);
+	float ArmAim = 0.0f, ArmBend = 0.0f, ArmStretch = 1.0f;
 	if(Player.m_Weapon >= 0 && !(RenderInfo.m_TeeRenderFlags & TEE_NO_WEAPON))
 	{
 		const int CurrentWeapon = std::clamp(Player.m_Weapon, 0, NUM_WEAPONS - 1);
@@ -794,7 +798,13 @@ void CPlayers::RenderPlayer(
 		const float Bend = UpdateArm(ClientId, Aim, Paused);
 		const vec2 Root = Position + vec2(0.0f, -9.0f) + direction(Aim) * 14.0f;
 		const ColorRGBA Color = CRenderTools::JellyColor(&RenderInfo);
-		RenderTools()->RenderJellyWeapon(CurrentWeapon, Root, Aim, Bend, Stretch, Color, Alpha);
+		RenderTools()->RenderJellyWeapon(CurrentWeapon, Root, Aim, Bend, Stretch, Color, Alpha, 1.0f, 0);
+		HasArm = true;
+		ArmWeapon = CurrentWeapon;
+		ArmRoot = Root;
+		ArmAim = Aim;
+		ArmBend = Bend;
+		ArmStretch = Stretch;
 
 		// брызги при выстреле
 		if((CurrentWeapon == WEAPON_GUN || CurrentWeapon == WEAPON_SHOTGUN) && AttackTicksPassed >= 0.0f && AttackTicksPassed < 5.0f)
@@ -810,7 +820,7 @@ void CPlayers::RenderPlayer(
 	if(in_range(ClientId, MAX_CLIENTS - 1))
 	{
 		if(!Paused)
-			UpdateJelly(ClientId, Vel);
+			UpdateJelly(ClientId, vec2(Player.m_VelX / 256.0f, Player.m_VelY / 256.0f)); // скорость за тик, не зависит от FPS
 		const CJelly &Jelly = m_aJelly[ClientId];
 		RenderInfo.m_JellySquash = Jelly.m_Squash;
 		RenderInfo.m_JellyWobble = Jelly.m_Wobble;
@@ -818,6 +828,17 @@ void CPlayers::RenderPlayer(
 		RenderInfo.m_JellyMass = Jelly.m_HasTip ? Jelly.m_Mass : 1.0f;
 		if(Player.m_HookState > 0 && Jelly.m_HasTip && distance(Jelly.m_Tip, Position) > 1.0f)
 			RenderInfo.m_JellyPull = normalize(Jelly.m_Tip - Position);
+	}
+
+	// Gloop: стены вплотную к игроку
+	for(int Way = -1; Way <= 1; Way += 2)
+	{
+		const float Probe = Position.x + Way * 17.0f;
+		if(Collision()->CheckPoint(Probe, Position.y))
+		{
+			const float Edge = (std::floor(Probe / 32.0f) + (Way < 0 ? 1.0f : 0.0f)) * 32.0f;
+			(Way < 0 ? RenderInfo.m_JellyLimitLeft : RenderInfo.m_JellyLimitRight) = std::max(absolute(Edge - Position.x), 12.0f);
+		}
 	}
 
 	// render the "shadow" tee
@@ -834,6 +855,11 @@ void CPlayers::RenderPlayer(
 	}
 
 	RenderTools()->RenderTee(&State, &RenderInfo, Player.m_Emote, Direction, Position, Alpha);
+	if(HasArm)
+	{
+		RenderTools()->RenderJellyWeapon(ArmWeapon, ArmRoot, ArmAim, ArmBend, ArmStretch, CRenderTools::JellyColor(&RenderInfo), Alpha, 1.0f, 1);
+		Graphics()->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
+	}
 
 	float TeeAnimScale, TeeBaseSize;
 	CRenderTools::GetRenderTeeAnimScaleAndBaseSize(&RenderInfo, TeeAnimScale, TeeBaseSize);
