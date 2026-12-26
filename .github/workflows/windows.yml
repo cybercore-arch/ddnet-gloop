@@ -25,7 +25,7 @@ jobs:
       run: |
         mkdir release
         cd release
-        cmake -A x64 -DEXCEPTION_HANDLING=ON -DVULKAN=OFF -DCMAKE_BUILD_TYPE=Release ..
+        cmake -A x64 -DEXCEPTION_HANDLING=ON -DCMAKE_BUILD_TYPE=Release ..
         cmake --build . --config Release --target package_default --parallel
         mkdir artifacts
         mv *-win64.zip artifacts
